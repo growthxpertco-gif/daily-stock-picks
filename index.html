@@ -200,7 +200,7 @@ const T = {
     mkt1: "Market on Friday 18 Dec", nifty: "Nifty 50", sensex: "Sensex", week: "Nifty this week", brent: "Brent crude (approx.)", inr: "Dollar in rupees",
     fii: "FIIs bought (Thu 17 Dec)", nasdaq: "Nasdaq (Thu 17 Dec)",
     mkt2: "What is moving the market",
-    langTitle: "Language", about: "About", appearance: "Appearance", themeSystem: "Use system theme", themeLight: "Light", themeDark: "Dark", updated: "Last updated", updatedVal: "21 Dec 2026, 1:30 AM IST"
+    langTitle: "Language", about: "About", appearance: "Appearance", themeSystem: "Use system theme", themeLight: "Light", themeDark: "Dark", updated: "Last updated", updatedVal: "21 Dec 2026, 1:30 AM IST", version: "Version", upd: "Check for updates", updBusy: "Checking…", updOk: "You have the latest version", updNew: "New version found. Updating…", updOff: "Could not check. Are you online?", updStuck: "A new version exists but your phone has not loaded it yet. Close the app fully and open it again."
       },
   hi: {
     title: "आज के पिक्स", sub: "सोमवार, 21 दिसंबर 2026",
@@ -213,7 +213,7 @@ const T = {
     mkt1: "शुक्रवार 18 दिसंबर का बाज़ार", nifty: "निफ्टी 50", sensex: "सेंसेक्स", week: "निफ्टी, इस हफ़्ते", brent: "ब्रेंट कच्चा तेल (लगभग)", inr: "एक डॉलर, रुपये में",
     fii: "FII ने ख़रीदा (गुरु 17 दिसंबर)", nasdaq: "नैस्डैक (गुरु 17 दिसंबर)",
     mkt2: "बाज़ार को क्या चला रहा है",
-    langTitle: "भाषा", about: "जानकारी", appearance: "दिखावट", themeSystem: "सिस्टम थीम इस्तेमाल करें", themeLight: "लाइट", themeDark: "डार्क", updated: "आख़िरी अपडेट", updatedVal: "21 दिसंबर 2026, रात 1:30 बजे (IST)"
+    langTitle: "भाषा", about: "जानकारी", appearance: "दिखावट", themeSystem: "सिस्टम थीम इस्तेमाल करें", themeLight: "लाइट", themeDark: "डार्क", updated: "आख़िरी अपडेट", updatedVal: "21 दिसंबर 2026, रात 1:30 बजे (IST)", version: "वर्शन", upd: "अपडेट जाँचें", updBusy: "जाँच हो रही है…", updOk: "आपके पास नया वर्शन है", updNew: "नया वर्शन मिला। अपडेट हो रहा है…", updOff: "जाँच नहीं हो सकी। क्या इंटरनेट चालू है?", updStuck: "नया वर्शन है पर फ़ोन ने अभी लोड नहीं किया। ऐप पूरी तरह बंद करके फिर खोलें।"
       }
 };
 
@@ -305,6 +305,20 @@ Object.assign(ICONS,{
 });
 const CHEV='<svg class="chev" viewBox="0 0 24 24" '+P.replace('stroke-width="2"','stroke-width="2.5"')+'><path d="M6 9l6 6 6-6"/></svg>';
 
+const BUILD = "2026-12-21-b";
+async function checkUpdate(expected) {
+  try {
+    const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
+    const j = await r.json();
+    if (!j.v) return "offline";
+    if (j.v === (expected || BUILD)) return "ok";
+    let tried = null; try { tried = sessionStorage.getItem("upd-tried"); } catch (e) {}
+    if (tried === j.v) return "stuck";
+    try { sessionStorage.setItem("upd-tried", j.v); } catch (e) {}
+    location.replace(location.pathname + "?v=" + encodeURIComponent(j.v));
+    return "new";
+  } catch (e) { return "offline"; }
+}
 const state = { lang:"en", tab:"picks", open:null, theme:"system", calc:{ price:"926", amt:"", tp:"945", sl:"898", out:false } };
 try { const s = localStorage.getItem("lang"); if (s === "hi" || s === "en") state.lang = s; } catch (e) {}
 try { const th = localStorage.getItem("theme"); if (th === "system" || th === "light" || th === "dark") state.theme = th; } catch (e) {}
@@ -389,7 +403,9 @@ function settingsView() {
     opt("data-theme-opt", "system", H === "system", t.themeSystem) + opt("data-theme-opt", "light", H === "light", t.themeLight) + opt("data-theme-opt", "dark", H === "dark", t.themeDark) + '</div>' +
     '<div class="head" style="--i:2">' + t.langTitle + '</div><div class="card" style="--i:3">' +
     opt("data-lang", "en", L === "en", "English") + opt("data-lang", "hi", L === "hi", "हिन्दी") + '</div>' +
-    '<div class="head" style="--i:4">' + t.about + '</div><div class="card" style="--i:5"><div class="fact"><span style="white-space:nowrap">' + t.updated + '</span><span>' + t.updatedVal + '</span></div></div></div>';
+    '<div class="head" style="--i:4">' + t.about + '</div><div class="card" style="--i:5"><div class="fact"><span style="white-space:nowrap">' + t.updated + '</span><span>' + t.updatedVal + '</span></div>' +
+    '<div class="fact"><span>' + t.version + '</span><span>' + BUILD + '</span></div>' +
+    '<button class="btn" id="upd-go" type="button" style="margin-top:12px">' + t.upd + '</button><p class="small" id="upd-msg" style="padding:10px 0 0"></p></div></div>';
 }
 
 function render() {
@@ -444,6 +460,11 @@ mainEl.addEventListener("click", e => {
     if (snap) snap.snapshot(() => ({ lang: state.lang, tab: state.tab, open: state.open, theme: state.theme }));
     return;
   }
+  if (e.target.closest("#upd-go")) {
+    const m = document.getElementById("upd-msg"), t = T[state.lang]; m.textContent = t.updBusy;
+    checkUpdate().then(r => { m.textContent = r === "ok" ? t.updOk : r === "new" ? t.updNew : r === "stuck" ? t.updStuck : t.updOff; });
+    return;
+  }
   const o = e.target.closest(".opt"); if (!o) return; if (o.dataset.themeOpt) setTheme(o.dataset.themeOpt); else setLang(o.dataset.lang);
 });
 
@@ -453,6 +474,9 @@ function start(d) {
   render();
 }
 if (snap && snap.ready) snap.ready(start); else start({});
+checkUpdate();
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkUpdate(); });
+addEventListener("online", () => checkUpdate());
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
