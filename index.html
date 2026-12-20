@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily stock picks</title>
+<meta name="claude:search" content="A personal phone-style app that lists five bullish Indian stock picks for Monday 21 December 2026. Tap a stock to open a drop-down of rounded cards: why it may go up, company news, latest results, what can go wrong, and a green take-profit and red stop-loss level. Has Picks, Market and Settings tabs and an English or Hindi switch. Styled like an iPhone app.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#34c759">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stock picks">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: iPhone-style grouped list. Large title, one rounded card per stock, detail cards drop down under it, blurred bottom tab bar. */
+:root{
+  --bg:#f2f2f7;
+  --card:#ffffff;
+  --ink:#1c1c1e;
+  --muted:#6c6c70;
+  --line:#e5e5ea;
+  --green:#34c759;
+  --green-ink:#1e8e3e;
+  --green-bg:#e3f9ea;
+  --red:#ff3b30;
+  --red-ink:#d62b20;
+  --red-bg:#ffe8e6;
+  --blue:#007aff;
+  --blue-bg:#e3f0ff;
+  --violet:#5856d6;
+  --violet-bg:#ececfb;
+  --group:#e4f7ea;--amber:#e07b00;--amber-bg:#fff0d9;--teal:#0f8fb5;--teal-bg:#dff3fa;--pink:#d6336c;--pink-bg:#ffe6ee;
+  --bar:rgba(249,249,251,.82);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Noto Sans Devanagari","Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.32,.72,0,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#000;--card:#1c1c1e;--ink:#f2f2f7;--muted:#98989f;--line:#2c2c2e;
+    --green:#30d158;--green-ink:#4ade80;--green-bg:#10301b;
+    --red:#ff453a;--red-ink:#ff6961;--red-bg:#3a1613;
+    --blue:#0a84ff;--blue-bg:#0f2a47;--violet:#7d7aff;--violet-bg:#201f45;--group:#0f2a19;--amber:#ffb340;--amber-bg:#3a2a0d;--teal:#5ac8f5;--teal-bg:#0d2f3c;--pink:#ff6b9a;--pink-bg:#3d1626;--bar:rgba(28,28,30,.82);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000;--card:#1c1c1e;--ink:#f2f2f7;--muted:#98989f;--line:#2c2c2e;
+  --green:#30d158;--green-ink:#4ade80;--green-bg:#10301b;
+  --red:#ff453a;--red-ink:#ff6961;--red-bg:#3a1613;
+  --blue:#0a84ff;--blue-bg:#0f2a47;--violet:#7d7aff;--violet-bg:#201f45;--group:#0f2a19;--amber:#ffb340;--amber-bg:#3a2a0d;--teal:#5ac8f5;--teal-bg:#0d2f3c;--pink:#ff6b9a;--pink-bg:#3d1626;--bar:rgba(28,28,30,.82);color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.4;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+#app{height:100%;display:flex;flex-direction:column;max-width:560px;margin:0 auto;position:relative}
+header{padding:calc(14px + env(safe-area-inset-top)) 20px 6px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+header h1{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+header .sub{font-size:13px;color:var(--muted);margin-top:2px;font-weight:500}
+.lang{background:var(--card);color:var(--blue);border:0;border-radius:18px;padding:9px 16px;font:600 13px var(--font);min-height:40px;cursor:pointer;transition:transform .15s var(--ease)}
+.lang:active{transform:scale(.94)}
+main{flex:1;overflow-y:auto;min-height:0;padding-bottom:16px}
+.view>*{animation:rise .42s var(--ease) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{transform:none}}
+.head{font-size:13px;color:var(--muted);padding:18px 20px 8px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.rowcard{background:var(--card);border-radius:22px;overflow:hidden}
+.row{width:100%;display:flex;align-items:center;gap:14px;padding:14px 14px 14px 16px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .18s var(--ease),background .18s}
+.row:active{transform:scale(.985);background:var(--bg)}
+.row:focus-visible,.tab:focus-visible,.lang:focus-visible,.opt:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.av{flex:none;width:50px;height:50px;border-radius:50%;background:var(--green-bg);color:var(--green-ink);display:grid;place-items:center;font-weight:700;font-size:17px}
+.mid{flex:1;min-width:0}
+.name{font-weight:700;font-size:17px}
+.sec{color:var(--muted);font-size:13px}
+.chips{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:600;padding:2px 9px;border-radius:10px}
+.chip.g{background:var(--green-bg);color:var(--green-ink)}
+.chip.r{background:var(--red-bg);color:var(--red-ink)}
+.right{flex:none;text-align:right}
+.pill{display:inline-block;background:var(--green);color:#fff;font-weight:700;font-size:13px;padding:3px 11px;border-radius:12px}
+:root[data-theme="dark"] .pill{color:#04210d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill{color:#04210d}}
+.price{font-size:17px;font-weight:600;margin-top:6px}
+.chev{flex:none;width:18px;height:18px;color:var(--muted);transition:transform .3s var(--ease)}
+.open .chev{transform:rotate(180deg)}
+.detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s var(--ease)}
+.open .detail{grid-template-rows:1fr}
+.clip{overflow:hidden;min-height:0}
+.cards{padding-top:10px;display:flex;flex-direction:column;gap:10px}
+.dcard{background:var(--card);border-radius:22px;padding:16px}
+.open .dcard{animation:rise .4s var(--ease) both;animation-delay:calc(var(--i)*55ms + 80ms)}
+.dh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+.ic svg{width:18px;height:18px}
+.ic.green{background:var(--green-bg);color:var(--green-ink)}
+.ic.blue{background:var(--blue-bg);color:var(--blue)}
+.ic.violet{background:var(--violet-bg);color:var(--violet)}
+.ic.red{background:var(--red-bg);color:var(--red-ink)}
+.dh h3{font-size:17px;font-weight:700}
+.dcard ul{padding-left:20px}
+.dcard li{margin:6px 0}
+.dcard li::marker{color:var(--muted)}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{border-radius:16px;padding:12px 14px}
+.box.g{background:var(--green-bg);color:var(--green-ink)}
+.box.r{background:var(--red-bg);color:var(--red-ink)}
+.box b{display:block;font-size:13px;font-weight:600}
+.box span{display:block;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.box i{font-style:normal;font-size:13px;font-weight:600}
+.ref{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:12px;font-weight:500}
+.ref b{color:var(--ink);font-weight:600}
+.fact{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.fact:first-of-type{border-top:0}
+.fact span:last-child{font-weight:600;text-align:right}
+.opt{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:14px 0;font:inherit;color:inherit;cursor:pointer;min-height:50px;text-align:left}
+.opt:first-of-type{border-top:0}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);transition:border .2s var(--ease),background .2s}
+.opt[aria-checked="true"] .dot{border:8px solid var(--green)}
+.card{background:var(--card);border-radius:22px;margin:0 16px 12px;padding:16px}
+.small{font-size:13px;color:var(--muted);padding:4px 20px}
+nav{display:flex;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tab{flex:1;background:none;border:0;padding:8px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font:600 13px var(--font);cursor:pointer;min-height:56px;transition:color .2s}
+.tab svg{width:26px;height:26px;transition:transform .3s var(--ease)}
+.tab:active svg{transform:scale(.88)}
+.tab[aria-selected="true"]{color:var(--green-ink)}
+.tab[aria-selected="true"] svg{transform:translateY(-1px) scale(1.06)}
+.item{margin:0 10px;padding:6px;border-radius:26px;transition:background-color .3s,box-shadow .3s,opacity .3s}
+.item.open{background:var(--group);box-shadow:0 0 0 2px var(--green)}
+.view.has-open .item:not(.open){opacity:.5}
+.open .av{background:var(--green);color:#fff}
+.open .chev{color:var(--green-ink)}
+.open .cards{padding-top:8px}
+.pos{color:var(--green-ink)}
+.neg{color:var(--red-ink)}
+.fact .pos,.fact .neg{font-weight:700}
+.mv{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.mv:first-child{border-top:0;padding-top:0}
+.mv:last-child{padding-bottom:0}
+.mv .ic{width:38px;height:38px;border-radius:12px}
+.mv .ic svg{width:20px;height:20px}
+.mv p{flex:1;min-width:0;padding-top:1px}
+.ic.amber{background:var(--amber-bg);color:var(--amber)}
+.ic.teal{background:var(--teal-bg);color:var(--teal)}
+.ic.pink{background:var(--pink-bg);color:var(--pink)}
+body,.card,.rowcard,.dcard{transition:background-color .3s}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div><h1 id="h-title"></h1><div class="sub" id="h-sub"></div></div>
+    <button class="lang" id="lang-btn" type="button"></button>
+  </header>
+  <main id="main"></main>
+  <nav role="tablist">
+    <button class="tab" role="tab" data-tab="picks" type="button"></button>
+    <button class="tab" role="tab" data-tab="market" type="button"></button>
+    <button class="tab" role="tab" data-tab="settings" type="button"></button>
+  </nav>
+</div>
+
+<script>
+const T = {
+  en: {
+    title: "Today's picks", sub: "Monday, 21 December 2026",
+    picks: "Picks", market: "Market", settings: "Settings", langBtn: "हिन्दी",
+    today: "5 bullish stocks for Monday", fridayNote: "Prices are Friday 18 Dec closing prices.",
+    bullish: "Bullish",
+    why: "Why it may go up", news: "Company news", results: "Latest results", risk: "What can go wrong", plan: "Price plan",
+    tp: "Take profit", sl: "Stop loss", ref: "Friday close", avoid: "Avoid buying above",
+    status: "Result: pending Monday's close",
+    mkt1: "Market on Friday 18 Dec", nifty: "Nifty 50", sensex: "Sensex", week: "Nifty this week", brent: "Brent crude (approx.)", inr: "Dollar in rupees",
+    fii: "FIIs bought (Thu 17 Dec)", nasdaq: "Nasdaq (Thu 17 Dec)",
+    mkt2: "What is moving the market",
+    langTitle: "Language", about: "About", appearance: "Appearance", themeSystem: "Use system theme", themeLight: "Light", themeDark: "Dark", updated: "Last updated", updatedVal: "21 Dec 2026, 1:30 AM IST"
+      },
+  hi: {
+    title: "आज के पिक्स", sub: "सोमवार, 21 दिसंबर 2026",
+    picks: "पिक्स", market: "बाज़ार", settings: "सेटिंग", langBtn: "English",
+    today: "सोमवार के लिए 5 तेज़ी वाले स्टॉक", fridayNote: "भाव शुक्रवार 18 दिसंबर के बंद भाव हैं।",
+    bullish: "तेज़ी",
+    why: "यह क्यों बढ़ सकता है", news: "कंपनी की ख़बर", results: "ताज़ा नतीजे", risk: "क्या गड़बड़ हो सकती है", plan: "भाव की योजना",
+    tp: "मुनाफ़ा लक्ष्य", sl: "स्टॉप लॉस", ref: "शुक्रवार का भाव", avoid: "इससे ऊपर न ख़रीदें",
+    status: "नतीजा: सोमवार के बंद भाव का इंतज़ार",
+    mkt1: "शुक्रवार 18 दिसंबर का बाज़ार", nifty: "निफ्टी 50", sensex: "सेंसेक्स", week: "निफ्टी, इस हफ़्ते", brent: "ब्रेंट कच्चा तेल (लगभग)", inr: "एक डॉलर, रुपये में",
+    fii: "FII ने ख़रीदा (गुरु 17 दिसंबर)", nasdaq: "नैस्डैक (गुरु 17 दिसंबर)",
+    mkt2: "बाज़ार को क्या चला रहा है",
+    langTitle: "भाषा", about: "जानकारी", appearance: "दिखावट", themeSystem: "सिस्टम थीम इस्तेमाल करें", themeLight: "लाइट", themeDark: "डार्क", updated: "आख़िरी अपडेट", updatedVal: "21 दिसंबर 2026, रात 1:30 बजे (IST)"
+      }
+};
+
+const STOCKS = [
+  { id:"HINDALCO", ini:"HI", close:926,
+    en:{ name:"Hindalco", sector:"Metals",
+      why:["September-quarter profit rose 126% from a year ago (₹5,132 crore).","Signed a deal on 16 Dec with Rio Tinto to explore a new aluminium smelter in Madhya Pradesh.","It rose only 1.25% on Friday, so it is not an overheated stock."],
+      news:["16 Dec: agreement with Rio Tinto for a 375,000 tonne a year aluminium smelter.","Its US arm Novelis raised a $290.8 million bond on 10 Dec."],
+      res:"Sales ₹35,369 crore, up 43%. Profit ₹5,132 crore, up 126%.",
+      risk:["Metal prices can fall if global growth worries return.","A weak market on Monday would pull it down too."]},
+    hi:{ name:"हिंडाल्को", sector:"धातु",
+      why:["सितंबर तिमाही का मुनाफ़ा पिछले साल से 126% बढ़ा (₹5,132 करोड़)।","16 दिसंबर को रियो टिंटो के साथ मध्य प्रदेश में नया एल्युमिनियम स्मेल्टर लगाने का समझौता किया।","शुक्रवार को सिर्फ़ 1.25% चढ़ा, यानी बहुत गर्म नहीं है।"],
+      news:["16 दिसंबर: रियो टिंटो के साथ 3,75,000 टन सालाना एल्युमिनियम स्मेल्टर का समझौता।","इसकी अमेरिकी कंपनी नोवेलिस ने 10 दिसंबर को $29.08 करोड़ का बॉन्ड जारी किया।"],
+      res:"बिक्री ₹35,369 करोड़, 43% ऊपर। मुनाफ़ा ₹5,132 करोड़, 126% ऊपर।",
+      risk:["वैश्विक विकास की चिंता लौटी तो धातु के दाम गिर सकते हैं।","सोमवार को बाज़ार कमज़ोर रहा तो यह भी गिरेगा।"]}},
+  { id:"ONGC", ini:"ON", close:217,
+    en:{ name:"ONGC", sector:"Oil & Gas",
+      why:["Brent crude is near $89, up about 5% in the week after attacks on tankers in the Middle East. ONGC earns more when oil is higher.","September-quarter profit rose 57% (₹15,489 crore).","Oil and gas was one of the sectors that rose on Friday."],
+      news:["17 Dec: signed the Carabobo-1 oil contract in Venezuela with Reliance and Repsol.","18 Dec: its overseas arm set up a new company in Texas, USA."],
+      res:"Sales ₹43,875 crore, up 33%. Profit ₹15,489 crore, up 57%.",
+      risk:["If oil falls on peace news, ONGC falls with it.","Government rules on oil prices can cut its profit."]},
+    hi:{ name:"ओएनजीसी", sector:"तेल और गैस",
+      why:["ब्रेंट कच्चा तेल लगभग $89 पर है, मध्य पूर्व में टैंकरों पर हमलों के बाद हफ़्ते में करीब 5% ऊपर। तेल महँगा होने पर ONGC को ज़्यादा कमाई होती है।","सितंबर तिमाही का मुनाफ़ा 57% बढ़ा (₹15,489 करोड़)।","तेल और गैस शुक्रवार को चढ़ने वाले सेक्टरों में था।"],
+      news:["17 दिसंबर: रिलायंस और रेप्सोल के साथ वेनेज़ुएला का कराबोबो-1 तेल अनुबंध।","18 दिसंबर: इसकी विदेशी शाखा ने टेक्सास (अमेरिका) में नई कंपनी बनाई।"],
+      res:"बिक्री ₹43,875 करोड़, 33% ऊपर। मुनाफ़ा ₹15,489 करोड़, 57% ऊपर।",
+      risk:["शांति की ख़बर से तेल गिरा तो ONGC भी गिरेगा।","तेल के दाम पर सरकारी नियम मुनाफ़ा घटा सकते हैं।"]}},
+  { id:"INFY", ini:"IN", close:1099,
+    en:{ name:"Infosys", sector:"IT",
+      why:["IT stocks fell 4.4% last week and Infosys fell 8.7%. After a fall this big, a bounce is common.","On Friday it was flat (+0.34%), so it has stopped falling for now.","US tech shares jumped on Thursday (Nasdaq +4.1%), which usually helps Indian IT stocks."],
+      news:["15 Dec: named a Leader in Forrester's infrastructure outsourcing ranking.","Next results are on 12-13 Jan 2027, so no results shock this week."],
+      res:"Sales ₹40,719 crore, up 10%. Profit ₹7,893 crore, up 2%. Growth is slow.",
+      risk:["The fall may not be over: the sector has weak sentiment.","Profit growth is only 2%, so the bounce can fade quickly."]},
+    hi:{ name:"इन्फोसिस", sector:"आईटी",
+      why:["पिछले हफ़्ते आईटी शेयर 4.4% और इन्फोसिस 8.7% गिरा। इतनी गिरावट के बाद उछाल आम बात है।","शुक्रवार को यह लगभग सपाट रहा (+0.34%), यानी फ़िलहाल गिरना रुका है।","गुरुवार को अमेरिकी टेक शेयर उछले (नैस्डैक +4.1%), जिससे भारतीय आईटी को आमतौर पर मदद मिलती है।"],
+      news:["15 दिसंबर: फ़ॉरेस्टर की इन्फ्रास्ट्रक्चर आउटसोर्सिंग रैंकिंग में 'लीडर' चुना गया।","अगले नतीजे 12-13 जनवरी 2027 को हैं, इसलिए इस हफ़्ते नतीजों का झटका नहीं।"],
+      res:"बिक्री ₹40,719 करोड़, 10% ऊपर। मुनाफ़ा ₹7,893 करोड़, 2% ऊपर। बढ़त धीमी है।",
+      risk:["गिरावट ख़त्म न हुई हो: सेक्टर का माहौल कमज़ोर है।","मुनाफ़ा सिर्फ़ 2% बढ़ा है, इसलिए उछाल जल्दी ठंडा पड़ सकता है।"]}},
+  { id:"MANKIND", ini:"MA", close:2832,
+    en:{ name:"Mankind Pharma", sector:"Pharma",
+      why:["September-quarter profit rose 27% (₹582 crore) on 19% higher sales.","A broker (BP Equities) called it a buy on 7 Dec after the price broke above ₹2,600, with a target of ₹3,000.","Pharma was the strongest sector on Friday; Mankind rose 0.78% without a big jump."],
+      news:["Small GST penalties (₹21 lakh and ₹2 crore) on 8 and 11 Dec. The company will appeal. These are tiny for a company this size.","14 Dec: released security after paying back a bond."],
+      res:"Sales ₹3,145 crore, up 19%. Profit ₹582 crore, up 27%.",
+      risk:["The 7 Dec broker call is two weeks old.","If the sector slips after Friday's big pharma rally, Mankind may follow."]},
+    hi:{ name:"मैनकाइंड फार्मा", sector:"फार्मा",
+      why:["सितंबर तिमाही का मुनाफ़ा 27% बढ़ा (₹582 करोड़), बिक्री 19% ऊपर।","ब्रोकर BP Equities ने 7 दिसंबर को ₹2,600 के ऊपर निकलने पर ख़रीद कहा, लक्ष्य ₹3,000।","शुक्रवार को फार्मा सबसे मज़बूत सेक्टर था; मैनकाइंड सिर्फ़ 0.78% चढ़ा, बड़ा उछाल नहीं।"],
+      news:["8 और 11 दिसंबर को छोटे GST जुर्माने (₹21 लाख और ₹2 करोड़)। कंपनी अपील करेगी। इतनी बड़ी कंपनी के लिए ये बहुत छोटे हैं।","14 दिसंबर: बॉन्ड चुकाने के बाद गिरवी सुरक्षा वापस मिली।"],
+      res:"बिक्री ₹3,145 करोड़, 19% ऊपर। मुनाफ़ा ₹582 करोड़, 27% ऊपर।",
+      risk:["7 दिसंबर की ब्रोकर कॉल दो हफ़्ते पुरानी है।","शुक्रवार की बड़ी फार्मा तेज़ी के बाद सेक्टर फिसला तो मैनकाइंड भी फिसल सकता है।"]}},
+  { id:"GLENMARK", ini:"GL", close:3246,
+    en:{ name:"Glenmark", sector:"Pharma",
+      why:["It dipped 1.35% on Friday while pharma rose, a small pullback inside an up-trend.","17 Dec: the US FDA allowed its new drug study (ISB 2301) to go ahead.","Motilal Oswal has a buy rating with a target of ₹3,700, about 14% above Friday's close."],
+      news:["17 Dec: US FDA 'study may proceed' notice for ISB 2301.","13 Dec: blood-cancer drug (ISB 2001) early data shown at a US medical meeting.","7 Dec: launched a new medicine in the US."],
+      res:"Sales ₹2,476 crore, up 61%. Profit ₹435 crore, against a loss a year earlier.",
+      risk:["Drug trials can fail and the share price reacts fast.","It fell on a day the sector rose, which can mean sellers are active."]},
+    hi:{ name:"ग्लेनमार्क", sector:"फार्मा",
+      why:["शुक्रवार को फार्मा चढ़ा लेकिन यह 1.35% फिसला, यानी तेज़ी के रुझान में छोटी गिरावट।","17 दिसंबर: अमेरिकी FDA ने इसकी नई दवा (ISB 2301) की स्टडी आगे बढ़ाने की इजाज़त दी।","मोतीलाल ओसवाल की ख़रीद रेटिंग, लक्ष्य ₹3,700, यानी शुक्रवार के भाव से लगभग 14% ऊपर।"],
+      news:["17 दिसंबर: ISB 2301 के लिए अमेरिकी FDA का 'स्टडी आगे बढ़ सकती है' नोटिस।","13 दिसंबर: ब्लड कैंसर की दवा (ISB 2001) का शुरुआती डेटा अमेरिकी मेडिकल बैठक में दिखाया गया।","7 दिसंबर: अमेरिका में नई दवा लॉन्च की।"],
+      res:"बिक्री ₹2,476 करोड़, 61% ऊपर। मुनाफ़ा ₹435 करोड़, जबकि साल भर पहले घाटा था।",
+      risk:["दवा के ट्रायल फेल हो सकते हैं और भाव तुरंत गिरता है।","सेक्टर चढ़ा तब यह गिरा, जो बताता है कि बिकवाली चल रही है।"]}}
+];
+
+const MARKET = {
+  en: { facts:[["nifty","25,728.55  ▲ 0.27%","pos"],["sensex","83,654.40  ▲ 0.08%","pos"],["week","▼ 0.8%","neg"],["brent","$89 a barrel",""],["inr","₹92.26",""],["fii","₹1,473 crore","pos"],["nasdaq","▲ 4.14%","pos"]],
+    moves:["Oil: Brent rose about 5% last week after attacks on tankers. The US says Hormuz oil flows are back to about 80%.","Japan raised interest rates to 1.50% on 18 Dec. This is its third rise this year.","India-US trade deal: an interim agreement was announced as almost done on 14 Dec.","Nifty has been stuck between 25,500 and 26,000. Support is near 25,600, resistance near 25,950.","Parliament's winter session starts on 21 Dec. US inflation data (PCE) comes on 23 Dec. Markets close for Christmas later in the week.","FIIs bought on all five days last week."]},
+  hi: { facts:[["nifty","25,728.55  ▲ 0.27%","pos"],["sensex","83,654.40  ▲ 0.08%","pos"],["week","▼ 0.8%","neg"],["brent","$89 प्रति बैरल",""],["inr","₹92.26",""],["fii","₹1,473 करोड़","pos"],["nasdaq","▲ 4.14%","pos"]],
+    moves:["तेल: टैंकरों पर हमलों के बाद ब्रेंट पिछले हफ़्ते लगभग 5% चढ़ा। अमेरिका के मुताबिक होर्मुज़ से तेल की आवाजाही करीब 80% लौट आई है।","जापान ने 18 दिसंबर को ब्याज दर 1.50% कर दी। इस साल यह तीसरी बढ़ोतरी है।","भारत-अमेरिका व्यापार समझौता: 14 दिसंबर को अंतरिम समझौता लगभग पूरा बताया गया।","निफ्टी 25,500 से 26,000 के बीच अटका है। सपोर्ट 25,600 के पास, रुकावट 25,950 के पास।","संसद का शीतकालीन सत्र 21 दिसंबर से। अमेरिका का महँगाई आँकड़ा (PCE) 23 दिसंबर को। क्रिसमस की वजह से हफ़्ते में छुट्टी है।","पिछले हफ़्ते पाँचों दिन FII ने ख़रीदारी की।"]}
+};
+const MOVE_ICONS = [["oil","amber"],["rate","blue"],["trade","green"],["range","violet"],["cal","teal"],["flow","pink"]];
+
+const P = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+const ICONS = {
+  picks:'<svg viewBox="0 0 24 24" '+P+'><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+  market:'<svg viewBox="0 0 24 24" '+P+'><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+  settings:'<svg viewBox="0 0 24 24" '+P+'><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
+  why:'<svg viewBox="0 0 24 24" '+P+'><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+  news:'<svg viewBox="0 0 24 24" '+P+'><path d="M5 4h11a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2z"/><path d="M18 9h2v8a2 2 0 0 1-2 2M8 8h6M8 12h6M8 16h4"/></svg>',
+  res:'<svg viewBox="0 0 24 24" '+P+'><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',
+  risk:'<svg viewBox="0 0 24 24" '+P+'><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h0"/></svg>',
+  plan:'<svg viewBox="0 0 24 24" '+P+'><path d="M4 20h16"/><path d="M7 16l3-4 3 2 4-6"/></svg>'
+};
+Object.assign(ICONS,{
+  oil:'<svg viewBox="0 0 24 24" '+P+'><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
+  rate:'<svg viewBox="0 0 24 24" '+P+'><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>',
+  trade:'<svg viewBox="0 0 24 24" '+P+'><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>',
+  range:'<svg viewBox="0 0 24 24" '+P+'><path d="M3 7h18M3 17h18"/><path d="M5 14l4-4 3 3 6-6"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" '+P+'><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+  flow:'<svg viewBox="0 0 24 24" '+P+'><path d="M12 20V6M6 12l6-6 6 6"/></svg>'
+});
+const CHEV='<svg class="chev" viewBox="0 0 24 24" '+P.replace('stroke-width="2"','stroke-width="2.5"')+'><path d="M6 9l6 6 6-6"/></svg>';
+
+const state = { lang:"en", tab:"picks", open:null, theme:"system" };
+try { const s = localStorage.getItem("lang"); if (s === "hi" || s === "en") state.lang = s; } catch (e) {}
+try { const th = localStorage.getItem("theme"); if (th === "system" || th === "light" || th === "dark") state.theme = th; } catch (e) {}
+const snap = window.claude && window.claude.hot;
+const fmt = n => n.toLocaleString("en-IN");
+const li = a => "<ul>" + a.map(x => "<li>" + x + "</li>").join("") + "</ul>";
+const dcard = (i, ic, color, title, body) =>
+  '<div class="dcard" style="--i:' + i + '"><div class="dh"><span class="ic ' + color + '">' + ICONS[ic] + '</span><h3>' + title + '</h3></div>' + body + '</div>';
+
+function levels(s) {
+  return { avoid: Math.round(s.close * 1.01), tp: Math.round(s.close * 1.02), sl: Math.round(s.close * 0.97) };
+}
+
+function stockHtml(s, n) {
+  const t = T[state.lang], d = s[state.lang], lv = levels(s), open = state.open === s.id;
+  return '<div class="item' + (open ? " open" : "") + '" data-id="' + s.id + '" style="--i:' + n + '">' +
+    '<div class="rowcard"><button class="row" type="button" aria-expanded="' + open + '">' +
+      '<div class="av">' + s.ini + '</div>' +
+      '<div class="mid"><div class="name">' + d.name + '</div><div class="sec">' + d.sector + '</div>' +
+        '<div class="chips"><span class="chip g">↑ ₹' + fmt(lv.tp) + '</span><span class="chip r">↓ ₹' + fmt(lv.sl) + '</span></div></div>' +
+      '<div class="right"><span class="pill">▲ ' + t.bullish + '</span><div class="price">₹' + fmt(s.close) + '</div></div>' + CHEV +
+    '</button></div>' +
+    '<div class="detail"><div class="clip"><div class="cards">' +
+      dcard(0, "why", "green", t.why, li(d.why)) +
+      dcard(1, "news", "blue", t.news, li(d.news)) +
+      dcard(2, "res", "violet", t.results, "<p>" + d.res + "</p>") +
+      dcard(3, "risk", "red", t.risk, li(d.risk)) +
+      dcard(4, "plan", "green", t.plan,
+        '<div class="plan"><div class="box g"><b>' + t.tp + ' · +2%</b><span>₹' + fmt(lv.tp) + '</span></div>' +
+        '<div class="box r"><b>' + t.sl + ' · −3%</b><span>₹' + fmt(lv.sl) + '</span></div></div>' +
+        '<div class="ref"><span>' + t.ref + ' <b>₹' + fmt(s.close) + '</b></span><span>' + t.avoid + ' <b>₹' + fmt(lv.avoid) + '</b></span></div>' +
+        '<div class="ref"><span>' + t.status + '</span></div>') +
+    '</div></div></div></div>';
+}
+
+function picksView() {
+  const t = T[state.lang];
+  return '<div class="view' + (state.open ? " has-open" : "") + '"><div class="head" style="--i:0">' + t.today + '</div>' +
+    STOCKS.map((s, i) => stockHtml(s, i + 1)).join("") +
+    '<p class="small" style="--i:6">' + t.fridayNote + '</p></div>';
+}
+function marketView() {
+  const t = T[state.lang], m = MARKET[state.lang];
+  return '<div class="view"><div class="head" style="--i:0">' + t.mkt1 + '</div>' +
+    '<div class="card" style="--i:1">' + m.facts.map(f => '<div class="fact"><span>' + t[f[0]] + '</span><span class="' + f[2] + '">' + f[1] + '</span></div>').join("") + '</div>' +
+    '<div class="head" style="--i:2">' + t.mkt2 + '</div><div class="card" style="--i:3">' +
+    m.moves.map((x, i) => '<div class="mv"><span class="ic ' + MOVE_ICONS[i][1] + '">' + ICONS[MOVE_ICONS[i][0]] + '</span><p>' + x + '</p></div>').join("") + '</div></div>';
+}
+function settingsView() {
+  const t = T[state.lang], L = state.lang, H = state.theme;
+  const opt = (attr, val, on, label) => '<button class="opt" role="radio" aria-checked="' + on + '" ' + attr + '="' + val + '" type="button"><span>' + label + '</span><span class="dot"></span></button>';
+  return '<div class="view"><div class="head" style="--i:0">' + t.appearance + '</div><div class="card" style="--i:1">' +
+    opt("data-theme-opt", "system", H === "system", t.themeSystem) + opt("data-theme-opt", "light", H === "light", t.themeLight) + opt("data-theme-opt", "dark", H === "dark", t.themeDark) + '</div>' +
+    '<div class="head" style="--i:2">' + t.langTitle + '</div><div class="card" style="--i:3">' +
+    opt("data-lang", "en", L === "en", "English") + opt("data-lang", "hi", L === "hi", "हिन्दी") + '</div>' +
+    '<div class="head" style="--i:4">' + t.about + '</div><div class="card" style="--i:5"><div class="fact"><span style="white-space:nowrap">' + t.updated + '</span><span>' + t.updatedVal + '</span></div></div></div>';
+}
+
+function render() {
+  const t = T[state.lang];
+  document.documentElement.lang = state.lang === "hi" ? "hi" : "en";
+  document.getElementById("h-title").textContent = t.title;
+  document.getElementById("h-sub").textContent = t.sub;
+  document.getElementById("lang-btn").textContent = t.langBtn;
+  document.querySelectorAll(".tab").forEach(b => {
+    const k = b.dataset.tab;
+    b.innerHTML = ICONS[k] + "<span>" + t[k] + "</span>";
+    b.setAttribute("aria-selected", String(state.tab === k));
+  });
+  document.getElementById("main").innerHTML = state.tab === "picks" ? picksView() : state.tab === "market" ? marketView() : settingsView();
+  if (snap) snap.snapshot(() => ({ lang: state.lang, tab: state.tab, open: state.open, theme: state.theme }));
+}
+const dq = matchMedia("(prefers-color-scheme: dark)");
+function applyTheme() {
+  const dark = state.theme === "dark" || (state.theme === "system" && dq.matches);
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+}
+function setTheme(v) { state.theme = v; try { localStorage.setItem("theme", v); } catch (e) {} applyTheme(); render(); }
+dq.addEventListener("change", () => { if (state.theme === "system") applyTheme(); });
+function setLang(l) { state.lang = l; try { localStorage.setItem("lang", l); } catch (e) {} render(); }
+
+document.getElementById("lang-btn").addEventListener("click", () => setLang(state.lang === "en" ? "hi" : "en"));
+document.querySelector("nav").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b || b.dataset.tab === state.tab) return;
+  state.tab = b.dataset.tab; render(); document.getElementById("main").scrollTop = 0;
+});
+document.getElementById("main").addEventListener("click", e => {
+  const r = e.target.closest(".row");
+  if (r) {
+    const item = r.closest(".item"), id = item.dataset.id, wasOpen = item.classList.contains("open");
+    document.querySelectorAll(".item.open").forEach(x => { x.classList.remove("open"); x.querySelector(".row").setAttribute("aria-expanded", "false"); });
+    if (!wasOpen) {
+      item.classList.add("open"); r.setAttribute("aria-expanded", "true"); state.open = id;
+      setTimeout(() => item.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }), 120);
+    } else state.open = null;
+    document.querySelector(".view").classList.toggle("has-open", !!state.open);
+    if (snap) snap.snapshot(() => ({ lang: state.lang, tab: state.tab, open: state.open, theme: state.theme }));
+    return;
+  }
+  const o = e.target.closest(".opt"); if (!o) return; if (o.dataset.themeOpt) setTheme(o.dataset.themeOpt); else setLang(o.dataset.lang);
+});
+
+function start(d) {
+  if (d && d.tab) { state.tab = d.tab; state.open = d.open || null; if (d.lang) state.lang = d.lang; if (d.theme) state.theme = d.theme; }
+  applyTheme();
+  render();
+}
+if (snap && snap.ready) snap.ready(start); else start({});
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
