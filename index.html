@@ -72,11 +72,8 @@ main{flex:1;overflow-y:auto;min-height:0;padding-bottom:16px}
 .row:focus-visible,.tab:focus-visible,.lang:focus-visible,.opt:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 .av{flex:none;width:50px;height:50px;border-radius:50%;background:var(--green-bg);color:var(--green-ink);display:grid;place-items:center;font-weight:700;font-size:17px}
 .mid{flex:1;min-width:0}
-.name{display:flex;align-items:center;font-weight:700;font-size:17px;line-height:1.25}
-.rk{flex:none}
+.name{font-weight:700;font-size:17px;line-height:1.25}
 .sec{color:var(--muted);font-size:13px}
-.rk{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--bg);color:var(--muted);font-size:13px;font-weight:700;margin-right:8px;vertical-align:1px}
-.rk.top{background:var(--green-bg);color:var(--green-ink)}
 .chips{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .chip{font-size:13px;font-weight:600;padding:2px 9px;border-radius:10px}
 .chip.g{background:var(--green-bg);color:var(--green-ink)}
@@ -326,7 +323,7 @@ function stockHtml(s, n) {
   return '<div class="item' + (open ? " open" : "") + '" data-id="' + s.id + '" style="--i:' + n + '">' +
     '<div class="rowcard"><button class="row" type="button" aria-expanded="' + open + '">' +
       '<div class="av">' + s.ini + '</div>' +
-      '<div class="mid"><div class="name"><span class="rk' + (n === 1 ? " top" : "") + '">' + n + '</span>' + d.name + '</div><div class="sec">' + d.sector + '</div>' +
+      '<div class="mid"><div class="name">' + d.name + '</div><div class="sec">' + d.sector + '</div>' +
         '<div class="chips"><span class="chip g">↑ ₹' + fmt(lv.tp) + '</span><span class="chip r">↓ ₹' + fmt(lv.sl) + '</span></div></div>' +
       '<div class="right"><span class="pill">▲ ' + t.bullish + '</span><div class="price">₹' + fmt(s.close) + '</div></div>' + CHEV +
     '</button></div>' +
