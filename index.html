@@ -74,6 +74,8 @@ main{flex:1;overflow-y:auto;min-height:0;padding-bottom:16px}
 .mid{flex:1;min-width:0}
 .name{font-weight:700;font-size:17px}
 .sec{color:var(--muted);font-size:13px}
+.rk{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--bg);color:var(--muted);font-size:13px;font-weight:700;margin-right:8px;vertical-align:1px}
+.rk.top{background:var(--green-bg);color:var(--green-ink)}
 .chips{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .chip{font-size:13px;font-weight:600;padding:2px 9px;border-radius:10px}
 .chip.g{background:var(--green-bg);color:var(--green-ink)}
@@ -192,7 +194,7 @@ const T = {
   en: {
     title: "Today's picks", sub: "Monday, 21 December 2026",
     picks: "Picks", calc: "Calculator", market: "Market", settings: "Settings", langBtn: "हिन्दी", quick: "Quick fill", cBuy: "Buy price", cAmt: "Investment amount", cTp: "Target price", cSl: "Stop-loss price", cGo: "Calculate", cProfit: "Profit if target hits", cLoss: "Loss if stop-loss hits", cShares: "Shares you can buy", cUsed: "Money used", cLeft: "Money left over", cRR: "Risk : reward", cE1: "Enter a buy price and an investment amount.", cE2: "Target must be above the buy price, and stop loss below it.", cE3: "The amount is less than the price of one share.", cNote: "Before brokerage and taxes.", cTrade: "Your trade",
-    today: "5 bullish stocks for Monday", fridayNote: "Prices are Friday 18 Dec closing prices.",
+    today: "5 bullish stocks for Monday, most confident first", fridayNote: "Prices are Friday 18 Dec closing prices.",
     bullish: "Bullish",
     why: "Why it may go up", news: "Company news", results: "Latest results", risk: "What can go wrong", plan: "Price plan",
     tp: "Take profit", sl: "Stop loss", ref: "Friday close", avoid: "Avoid buying above",
@@ -205,7 +207,7 @@ const T = {
   hi: {
     title: "आज के पिक्स", sub: "सोमवार, 21 दिसंबर 2026",
     picks: "पिक्स", calc: "कैलकुलेटर", market: "बाज़ार", settings: "सेटिंग", langBtn: "English", quick: "जल्दी भरें", cBuy: "ख़रीद भाव", cAmt: "निवेश की रकम", cTp: "लक्ष्य भाव", cSl: "स्टॉप-लॉस भाव", cGo: "हिसाब लगाएँ", cProfit: "लक्ष्य लगा तो मुनाफ़ा", cLoss: "स्टॉप-लॉस लगा तो नुकसान", cShares: "ख़रीदे जा सकने वाले शेयर", cUsed: "लगने वाली रकम", cLeft: "बची हुई रकम", cRR: "जोखिम : फ़ायदा", cE1: "ख़रीद भाव और निवेश की रकम डालें।", cE2: "लक्ष्य ख़रीद भाव से ऊपर और स्टॉप-लॉस उससे नीचे होना चाहिए।", cE3: "रकम एक शेयर के भाव से कम है।", cNote: "ब्रोकरेज और टैक्स से पहले।", cTrade: "आपका सौदा",
-    today: "सोमवार के लिए 5 तेज़ी वाले स्टॉक", fridayNote: "भाव शुक्रवार 18 दिसंबर के बंद भाव हैं।",
+    today: "सोमवार के लिए 5 तेज़ी वाले स्टॉक, सबसे भरोसेमंद ऊपर", fridayNote: "भाव शुक्रवार 18 दिसंबर के बंद भाव हैं।",
     bullish: "तेज़ी",
     why: "यह क्यों बढ़ सकता है", news: "कंपनी की ख़बर", results: "ताज़ा नतीजे", risk: "क्या गड़बड़ हो सकती है", plan: "भाव की योजना",
     tp: "मुनाफ़ा लक्ष्य", sl: "स्टॉप लॉस", ref: "शुक्रवार का भाव", avoid: "इससे ऊपर न ख़रीदें",
@@ -240,17 +242,6 @@ const STOCKS = [
       news:["17 दिसंबर: रिलायंस और रेप्सोल के साथ वेनेज़ुएला का कराबोबो-1 तेल अनुबंध।","18 दिसंबर: इसकी विदेशी शाखा ने टेक्सास (अमेरिका) में नई कंपनी बनाई।"],
       res:"बिक्री ₹43,875 करोड़, 33% ऊपर। मुनाफ़ा ₹15,489 करोड़, 57% ऊपर।",
       risk:["शांति की ख़बर से तेल गिरा तो ONGC भी गिरेगा।","तेल के दाम पर सरकारी नियम मुनाफ़ा घटा सकते हैं।"]}},
-  { id:"INFY", ini:"IN", close:1099,
-    en:{ name:"Infosys", sector:"IT",
-      why:["IT stocks fell 4.4% last week and Infosys fell 8.7%. After a fall this big, a bounce is common.","On Friday it was flat (+0.34%), so it has stopped falling for now.","US tech shares jumped on Thursday (Nasdaq +4.1%), which usually helps Indian IT stocks."],
-      news:["15 Dec: named a Leader in Forrester's infrastructure outsourcing ranking.","Next results are on 12-13 Jan 2027, so no results shock this week."],
-      res:"Sales ₹40,719 crore, up 10%. Profit ₹7,893 crore, up 2%. Growth is slow.",
-      risk:["The fall may not be over: the sector has weak sentiment.","Profit growth is only 2%, so the bounce can fade quickly."]},
-    hi:{ name:"इन्फोसिस", sector:"आईटी",
-      why:["पिछले हफ़्ते आईटी शेयर 4.4% और इन्फोसिस 8.7% गिरा। इतनी गिरावट के बाद उछाल आम बात है।","शुक्रवार को यह लगभग सपाट रहा (+0.34%), यानी फ़िलहाल गिरना रुका है।","गुरुवार को अमेरिकी टेक शेयर उछले (नैस्डैक +4.1%), जिससे भारतीय आईटी को आमतौर पर मदद मिलती है।"],
-      news:["15 दिसंबर: फ़ॉरेस्टर की इन्फ्रास्ट्रक्चर आउटसोर्सिंग रैंकिंग में 'लीडर' चुना गया।","अगले नतीजे 12-13 जनवरी 2027 को हैं, इसलिए इस हफ़्ते नतीजों का झटका नहीं।"],
-      res:"बिक्री ₹40,719 करोड़, 10% ऊपर। मुनाफ़ा ₹7,893 करोड़, 2% ऊपर। बढ़त धीमी है।",
-      risk:["गिरावट ख़त्म न हुई हो: सेक्टर का माहौल कमज़ोर है।","मुनाफ़ा सिर्फ़ 2% बढ़ा है, इसलिए उछाल जल्दी ठंडा पड़ सकता है।"]}},
   { id:"MANKIND", ini:"MA", close:2832,
     en:{ name:"Mankind Pharma", sector:"Pharma",
       why:["September-quarter profit rose 27% (₹582 crore) on 19% higher sales.","A broker (BP Equities) called it a buy on 7 Dec after the price broke above ₹2,600, with a target of ₹3,000.","Pharma was the strongest sector on Friday; Mankind rose 0.78% without a big jump."],
@@ -272,7 +263,18 @@ const STOCKS = [
       why:["शुक्रवार को फार्मा चढ़ा लेकिन यह 1.35% फिसला, यानी तेज़ी के रुझान में छोटी गिरावट।","17 दिसंबर: अमेरिकी FDA ने इसकी नई दवा (ISB 2301) की स्टडी आगे बढ़ाने की इजाज़त दी।","मोतीलाल ओसवाल की ख़रीद रेटिंग, लक्ष्य ₹3,700, यानी शुक्रवार के भाव से लगभग 14% ऊपर।"],
       news:["17 दिसंबर: ISB 2301 के लिए अमेरिकी FDA का 'स्टडी आगे बढ़ सकती है' नोटिस।","13 दिसंबर: ब्लड कैंसर की दवा (ISB 2001) का शुरुआती डेटा अमेरिकी मेडिकल बैठक में दिखाया गया।","7 दिसंबर: अमेरिका में नई दवा लॉन्च की।"],
       res:"बिक्री ₹2,476 करोड़, 61% ऊपर। मुनाफ़ा ₹435 करोड़, जबकि साल भर पहले घाटा था।",
-      risk:["दवा के ट्रायल फेल हो सकते हैं और भाव तुरंत गिरता है।","सेक्टर चढ़ा तब यह गिरा, जो बताता है कि बिकवाली चल रही है।"]}}
+      risk:["दवा के ट्रायल फेल हो सकते हैं और भाव तुरंत गिरता है।","सेक्टर चढ़ा तब यह गिरा, जो बताता है कि बिकवाली चल रही है।"]}},
+  { id:"INFY", ini:"IN", close:1099,
+    en:{ name:"Infosys", sector:"IT",
+      why:["IT stocks fell 4.4% last week and Infosys fell 8.7%. After a fall this big, a bounce is common.","On Friday it was flat (+0.34%), so it has stopped falling for now.","US tech shares jumped on Thursday (Nasdaq +4.1%), which usually helps Indian IT stocks."],
+      news:["15 Dec: named a Leader in Forrester's infrastructure outsourcing ranking.","Next results are on 12-13 Jan 2027, so no results shock this week."],
+      res:"Sales ₹40,719 crore, up 10%. Profit ₹7,893 crore, up 2%. Growth is slow.",
+      risk:["The fall may not be over: the sector has weak sentiment.","Profit growth is only 2%, so the bounce can fade quickly."]},
+    hi:{ name:"इन्फोसिस", sector:"आईटी",
+      why:["पिछले हफ़्ते आईटी शेयर 4.4% और इन्फोसिस 8.7% गिरा। इतनी गिरावट के बाद उछाल आम बात है।","शुक्रवार को यह लगभग सपाट रहा (+0.34%), यानी फ़िलहाल गिरना रुका है।","गुरुवार को अमेरिकी टेक शेयर उछले (नैस्डैक +4.1%), जिससे भारतीय आईटी को आमतौर पर मदद मिलती है।"],
+      news:["15 दिसंबर: फ़ॉरेस्टर की इन्फ्रास्ट्रक्चर आउटसोर्सिंग रैंकिंग में 'लीडर' चुना गया।","अगले नतीजे 12-13 जनवरी 2027 को हैं, इसलिए इस हफ़्ते नतीजों का झटका नहीं।"],
+      res:"बिक्री ₹40,719 करोड़, 10% ऊपर। मुनाफ़ा ₹7,893 करोड़, 2% ऊपर। बढ़त धीमी है।",
+      risk:["गिरावट ख़त्म न हुई हो: सेक्टर का माहौल कमज़ोर है।","मुनाफ़ा सिर्फ़ 2% बढ़ा है, इसलिए उछाल जल्दी ठंडा पड़ सकता है।"]}}
 ];
 
 const MARKET = {
@@ -323,7 +325,7 @@ function stockHtml(s, n) {
   return '<div class="item' + (open ? " open" : "") + '" data-id="' + s.id + '" style="--i:' + n + '">' +
     '<div class="rowcard"><button class="row" type="button" aria-expanded="' + open + '">' +
       '<div class="av">' + s.ini + '</div>' +
-      '<div class="mid"><div class="name">' + d.name + '</div><div class="sec">' + d.sector + '</div>' +
+      '<div class="mid"><div class="name"><span class="rk' + (n === 1 ? " top" : "") + '">' + n + '</span>' + d.name + '</div><div class="sec">' + d.sector + '</div>' +
         '<div class="chips"><span class="chip g">↑ ₹' + fmt(lv.tp) + '</span><span class="chip r">↓ ₹' + fmt(lv.sl) + '</span></div></div>' +
       '<div class="right"><span class="pill">▲ ' + t.bullish + '</span><div class="price">₹' + fmt(s.close) + '</div></div>' + CHEV +
     '</button></div>' +
