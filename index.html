@@ -176,19 +176,20 @@ body,.card,.rowcard,.dcard{transition:background-color .3s}
 .th{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
 .th h3{font-size:17px}
 .th .res{font-size:17px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pair .field{margin-bottom:8px}
-.pair input{width:100%}
-.hit{display:flex;gap:8px}
-.hit button{flex:1;border:0;border-radius:14px;min-height:44px;font:600 13px var(--font);cursor:pointer}
-.hit .g{background:var(--green-bg);color:var(--green-ink)}
-.hit .r{background:var(--red-bg);color:var(--red-ink)}
-.hit .x{flex:none;padding:0 14px;background:var(--bg);color:var(--muted)}
+.entry{display:flex;gap:8px;align-items:stretch}
+.entry .inp{flex:1;min-width:0}
+.entry .inp input{width:100%}
+.entry .inp span{margin:0 0 0 6px}
+.entry button{flex:none;border:0;border-radius:14px;min-width:68px;min-height:52px;font:700 13px var(--font);cursor:pointer;background:var(--bg);color:var(--muted);transition:background-color .2s,transform .15s var(--ease)}
+.entry button:active{transform:scale(.94)}
+.entry .g[aria-pressed="true"]{background:var(--green-bg);color:var(--green-ink);box-shadow:inset 0 0 0 2px var(--green)}
+.entry .r[aria-pressed="true"]{background:var(--red-bg);color:var(--red-ink);box-shadow:inset 0 0 0 2px var(--red)}
+.th .res .sec{font-size:13px;font-weight:600}
 .day{display:flex;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:48px}
 .btn.soft{background:var(--bg);color:var(--ink);margin-top:8px}
 :root[data-theme="dark"] .btn.soft{color:var(--ink)}
 textarea{width:100%;min-height:80px;margin-top:8px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:13px var(--font);padding:10px}
-.hit button:focus-visible,.day:focus-visible,.sel:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.entry button:focus-visible,.day:focus-visible,.sel:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
 }
@@ -214,7 +215,7 @@ textarea{width:100%;min-height:80px;margin-top:8px;border-radius:14px;border:2px
 const T = {
   en: {
     title: "Today's picks", sub: "Monday, 21 December 2026",
-    picks: "Picks", track: "Track", trDays: "Day", trScore: "Score", trMonth: "This month", trAll: "All time", trMarked: "Marked", trRight: "Went up", trWrong: "Went down", trRate: "Calls that went up", trAvg: "Average per call", trPl: "Profit / loss", trDayPl: "This day", trAmt: "Amount per stock", trBuy: "Buy price", trSell: "Closing or sell price", trTp: "Target hit", trSl: "Stop hit", trClear: "Clear", trPending: "Not marked", trByDay: "Day by day", trNone: "Nothing marked yet.", trNote: "Before brokerage and taxes. Your entries are saved only on this phone.", trBackup: "Backup", trCopy: "Copy backup", trRestore: "Restore backup", trPaste: "Paste a backup here, then tap Restore", trCopied: "Backup copied. Paste it into a note to keep it safe.", trManual: "Select the text below and copy it.", trDone: "Backup restored.", trBad: "That is not a valid backup.", trSaveFail: "Could not save on this phone.", calc: "Calculator", market: "Market", settings: "Settings", langBtn: "हिन्दी", quick: "Quick fill", cBuy: "Buy price", cAmt: "Investment amount", cTp: "Target price", cSl: "Stop-loss price", cGo: "Calculate", cProfit: "Profit if target hits", cLoss: "Loss if stop-loss hits", cShares: "Shares you can buy", cUsed: "Money used", cLeft: "Money left over", cRR: "Risk : reward", cE1: "Enter a buy price and an investment amount.", cE2: "Target must be above the buy price, and stop loss below it.", cE3: "The amount is less than the price of one share.", cNote: "Before brokerage and taxes.", cTrade: "Your trade",
+    picks: "Picks", track: "Track", trDays: "Day", trScore: "Score", trMonth: "This month", trAll: "All time", trMarked: "Marked", trRight: "In profit", trWrong: "In loss", trRate: "Calls in profit", trAvg: "Average per call", trTotal: "Total return", trDayPl: "Day result", trPct: "Result in percent", trProfit: "Profit", trLoss: "Loss", trPick: "Tap Profit or Loss", trPending: "Not marked", trByDay: "Day by day", trNone: "Nothing marked yet.", trNote: "Total return adds up each day's average, as if you split the same money equally every day. Before brokerage and taxes. Saved only on this phone.", trBackup: "Backup", trCopy: "Copy backup", trRestore: "Restore backup", trPaste: "Paste a backup here, then tap Restore", trCopied: "Backup copied. Paste it into a note to keep it safe.", trManual: "Select the text below and copy it.", trDone: "Backup restored.", trBad: "That is not a valid backup.", trSaveFail: "Could not save on this phone.", calc: "Calculator", market: "Market", settings: "Settings", langBtn: "हिन्दी", quick: "Quick fill", cBuy: "Buy price", cAmt: "Investment amount", cTp: "Target price", cSl: "Stop-loss price", cGo: "Calculate", cProfit: "Profit if target hits", cLoss: "Loss if stop-loss hits", cShares: "Shares you can buy", cUsed: "Money used", cLeft: "Money left over", cRR: "Risk : reward", cE1: "Enter a buy price and an investment amount.", cE2: "Target must be above the buy price, and stop loss below it.", cE3: "The amount is less than the price of one share.", cNote: "Before brokerage and taxes.", cTrade: "Your trade",
     today: "5 bullish stocks for Monday, most confident first", fridayNote: "Prices are Friday 18 Dec closing prices.",
     bullish: "Bullish",
     why: "Why it may go up", news: "Company news", results: "Latest results", risk: "What can go wrong", plan: "Price plan",
@@ -227,7 +228,7 @@ const T = {
       },
   hi: {
     title: "आज के पिक्स", sub: "सोमवार, 21 दिसंबर 2026",
-    picks: "पिक्स", track: "ट्रैक", trDays: "दिन", trScore: "स्कोर", trMonth: "इस महीने", trAll: "शुरू से अब तक", trMarked: "भरे हुए", trRight: "ऊपर गए", trWrong: "नीचे गए", trRate: "ऊपर जाने वाली कॉल", trAvg: "हर कॉल का औसत", trPl: "मुनाफ़ा / नुकसान", trDayPl: "इस दिन", trAmt: "हर स्टॉक में रकम", trBuy: "ख़रीद भाव", trSell: "बंद या बिक्री भाव", trTp: "लक्ष्य लगा", trSl: "स्टॉप लगा", trClear: "मिटाएँ", trPending: "भरा नहीं", trByDay: "दिन के हिसाब से", trNone: "अभी कुछ नहीं भरा।", trNote: "ब्रोकरेज और टैक्स से पहले। आपकी एंट्री सिर्फ़ इसी फ़ोन में सेव होती है।", trBackup: "बैकअप", trCopy: "बैकअप कॉपी करें", trRestore: "बैकअप वापस लाएँ", trPaste: "बैकअप यहाँ पेस्ट करें, फिर वापस लाएँ दबाएँ", trCopied: "बैकअप कॉपी हो गया। इसे किसी नोट में रख लें।", trManual: "नीचे का टेक्स्ट चुनकर कॉपी करें।", trDone: "बैकअप वापस आ गया।", trBad: "यह सही बैकअप नहीं है।", trSaveFail: "इस फ़ोन में सेव नहीं हो सका।", calc: "कैलकुलेटर", market: "बाज़ार", settings: "सेटिंग", langBtn: "English", quick: "जल्दी भरें", cBuy: "ख़रीद भाव", cAmt: "निवेश की रकम", cTp: "लक्ष्य भाव", cSl: "स्टॉप-लॉस भाव", cGo: "हिसाब लगाएँ", cProfit: "लक्ष्य लगा तो मुनाफ़ा", cLoss: "स्टॉप-लॉस लगा तो नुकसान", cShares: "ख़रीदे जा सकने वाले शेयर", cUsed: "लगने वाली रकम", cLeft: "बची हुई रकम", cRR: "जोखिम : फ़ायदा", cE1: "ख़रीद भाव और निवेश की रकम डालें।", cE2: "लक्ष्य ख़रीद भाव से ऊपर और स्टॉप-लॉस उससे नीचे होना चाहिए।", cE3: "रकम एक शेयर के भाव से कम है।", cNote: "ब्रोकरेज और टैक्स से पहले।", cTrade: "आपका सौदा",
+    picks: "पिक्स", track: "ट्रैक", trDays: "दिन", trScore: "स्कोर", trMonth: "इस महीने", trAll: "शुरू से अब तक", trMarked: "भरे हुए", trRight: "मुनाफ़े में", trWrong: "नुकसान में", trRate: "मुनाफ़े वाली कॉल", trAvg: "हर कॉल का औसत", trTotal: "कुल रिटर्न", trDayPl: "दिन का नतीजा", trPct: "नतीजा प्रतिशत में", trProfit: "मुनाफ़ा", trLoss: "नुकसान", trPick: "मुनाफ़ा या नुकसान दबाएँ", trPending: "भरा नहीं", trByDay: "दिन के हिसाब से", trNone: "अभी कुछ नहीं भरा।", trNote: "कुल रिटर्न हर दिन के औसत का जोड़ है, यानी हर दिन उतनी ही रकम बराबर बाँटी जाए। ब्रोकरेज और टैक्स से पहले। एंट्री सिर्फ़ इसी फ़ोन में सेव होती है।", trBackup: "बैकअप", trCopy: "बैकअप कॉपी करें", trRestore: "बैकअप वापस लाएँ", trPaste: "बैकअप यहाँ पेस्ट करें, फिर वापस लाएँ दबाएँ", trCopied: "बैकअप कॉपी हो गया। इसे किसी नोट में रख लें।", trManual: "नीचे का टेक्स्ट चुनकर कॉपी करें।", trDone: "बैकअप वापस आ गया।", trBad: "यह सही बैकअप नहीं है।", trSaveFail: "इस फ़ोन में सेव नहीं हो सका।", calc: "कैलकुलेटर", market: "बाज़ार", settings: "सेटिंग", langBtn: "English", quick: "जल्दी भरें", cBuy: "ख़रीद भाव", cAmt: "निवेश की रकम", cTp: "लक्ष्य भाव", cSl: "स्टॉप-लॉस भाव", cGo: "हिसाब लगाएँ", cProfit: "लक्ष्य लगा तो मुनाफ़ा", cLoss: "स्टॉप-लॉस लगा तो नुकसान", cShares: "ख़रीदे जा सकने वाले शेयर", cUsed: "लगने वाली रकम", cLeft: "बची हुई रकम", cRR: "जोखिम : फ़ायदा", cE1: "ख़रीद भाव और निवेश की रकम डालें।", cE2: "लक्ष्य ख़रीद भाव से ऊपर और स्टॉप-लॉस उससे नीचे होना चाहिए।", cE3: "रकम एक शेयर के भाव से कम है।", cNote: "ब्रोकरेज और टैक्स से पहले।", cTrade: "आपका सौदा",
     today: "सोमवार के लिए 5 तेज़ी वाले स्टॉक, सबसे भरोसेमंद ऊपर", fridayNote: "भाव शुक्रवार 18 दिसंबर के बंद भाव हैं।",
     bullish: "तेज़ी",
     why: "यह क्यों बढ़ सकता है", news: "कंपनी की ख़बर", results: "ताज़ा नतीजे", risk: "क्या गड़बड़ हो सकती है", plan: "भाव की योजना",
@@ -334,7 +335,7 @@ Object.assign(ICONS,{
 });
 const CHEV='<svg class="chev" viewBox="0 0 24 24" '+P.replace('stroke-width="2"','stroke-width="2.5"')+'><path d="M6 9l6 6 6-6"/></svg>';
 
-const BUILD = "2026-12-22-a";
+const BUILD = "2026-12-22-b";
 async function checkUpdate(expected) {
   try {
     const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
@@ -420,46 +421,54 @@ function calcView() {
 }
 // ---- Track: marks are typed by the user and kept in this browser only ----
 const DATES = Object.keys(HISTORY).sort().reverse();
-let marks = {}, amount = "", trDate = DATES[0], trScope = "month";
+let marks = {}, trDate = DATES[0], trScope = "month";
+// A mark is { v: "1.5", s: 1 or -1 }. s is 0 until Profit or Loss is chosen. Old buy/sell marks are converted.
+const PCT = /^\d{0,3}(\.\d{0,4})?$/;
 function cleanMarks(o) {
   const out = {};
   if (!o || typeof o !== "object") return out;
   for (const k in o) {
     if (!/^\d{4}-\d{2}-\d{2}\|[A-Z0-9&-]+$/.test(k) || !o[k]) continue;
-    const m = {};
-    for (const f of ["buy","sell"]) if (/^[\d.,]{1,12}$/.test(String(o[k][f] ?? ""))) m[f] = String(o[k][f]);
-    out[k] = m;
+    const m = o[k];
+    if (typeof m.v === "string" && PCT.test(m.v)) { out[k] = { v: m.v, s: m.s === 1 || m.s === -1 ? m.s : 0 }; continue; }
+    const [d, id] = k.split("|"), row = (HISTORY[d] || []).find(x => x[0] === id);
+    const sell = parseFloat(String(m.sell ?? "").replace(/,/g, "")), buy = parseFloat(String(m.buy ?? (row ? row[3] : "")).replace(/,/g, ""));
+    if (buy > 0 && sell > 0) { const x = (sell / buy - 1) * 100; out[k] = { v: Math.abs(x).toFixed(2), s: x < 0 ? -1 : 1 }; }
   }
   return out;
 }
-try { marks = cleanMarks(JSON.parse(localStorage.getItem("track"))); amount = (localStorage.getItem("trackAmt") || "").replace(/[^\d.,]/g, ""); } catch (e) {}
+try { marks = cleanMarks(JSON.parse(localStorage.getItem("track"))); } catch (e) {}
 function saveMarks() {
-  try { localStorage.setItem("track", JSON.stringify(marks)); localStorage.setItem("trackAmt", amount); return true; } catch (e) { return false; }
+  try { localStorage.setItem("track", JSON.stringify(marks)); return true; } catch (e) { return false; }
 }
 const dayLabel = d => new Date(d + "T00:00:00").toLocaleDateString(state.lang === "hi" ? "hi-IN" : "en-IN", { weekday: "short", day: "numeric", month: "short" });
 function outcome(date, row) {
-  const m = marks[date + "|" + row[0]] || {};
-  const buy = num(m.buy ?? row[3]), sell = num(m.sell ?? "");
-  if (!(buy > 0 && sell > 0)) return null;
-  const amt = num(amount);
-  return { pct: (sell / buy - 1) * 100, pl: amt > 0 ? Math.floor(amt / buy) * (sell - buy) : null };
+  const m = marks[date + "|" + row[0]];
+  if (!m) return null;
+  const x = parseFloat(m.v);
+  if (x === 0) return { pct: 0 };
+  return x > 0 && m.s ? { pct: x * m.s } : null;
 }
 function tally(dates) {
-  const r = { n: 0, up: 0, down: 0, pct: 0, pl: 0, money: num(amount) > 0 };
-  dates.forEach(d => HISTORY[d].forEach(row => {
-    const o = outcome(d, row); if (!o) return;
-    r.n++; r.pct += o.pct; r.pl += o.pl || 0;
-    if (o.pct > 0) r.up++; else if (o.pct < 0) r.down++;
-  }));
-  r.avg = r.n ? r.pct / r.n : 0;
+  const r = { n: 0, up: 0, down: 0, sum: 0, total: 0 };
+  dates.forEach(d => {
+    let n = 0, sum = 0;
+    HISTORY[d].forEach(row => {
+      const o = outcome(d, row); if (!o) return;
+      n++; sum += o.pct;
+      if (o.pct > 0) r.up++; else if (o.pct < 0) r.down++;
+    });
+    r.n += n; r.sum += sum; if (n) r.total += sum / n;
+  });
+  r.avg = r.n ? r.sum / r.n : 0;
   return r;
 }
 const tone = x => x > 0 ? "pos" : x < 0 ? "neg" : "";
 const signed = x => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(2) + "%";
-const rupees = x => (x > 0 ? "+" : x < 0 ? "−" : "") + "₹" + fmt(Math.round(Math.abs(x)));
-function resultText(o) {
-  if (!o) return '<span class="sec">' + T[state.lang].trPending + '</span>';
-  return '<span class="' + tone(o.pct) + '">' + signed(o.pct) + (o.pl === null ? "" : " · " + rupees(o.pl)) + '</span>';
+function resultText(date, row) {
+  const t = T[state.lang], o = outcome(date, row), m = marks[date + "|" + row[0]];
+  if (o) return '<span class="' + tone(o.pct) + '">' + signed(o.pct) + '</span>';
+  return '<span class="sec">' + (m && parseFloat(m.v) > 0 ? t.trPick : t.trPending) + '</span>';
 }
 function scoreHtml() {
   const t = T[state.lang];
@@ -473,27 +482,27 @@ function scoreHtml() {
     '<div class="stat"><b class="neg">' + r.down + '</b><span>' + t.trWrong + '</span></div></div>' +
     fact(t.trRate, Math.round(r.up / r.n * 100) + "%") +
     fact(t.trAvg, signed(r.avg), tone(r.avg)) +
-    (r.money ? fact(t.trPl, rupees(r.pl), tone(r.pl)) : "") +
+    fact(t.trTotal, signed(r.total), tone(r.total)) +
     '<div class="head" style="padding:14px 0 4px">' + t.trByDay + '</div>' +
-    dates.map(d => { const x = tally([d]); return x.n ? '<button class="day" type="button" data-day="' + d + '"><span>' + dayLabel(d) + ' · ' + x.up + '/' + x.n + '</span><b class="' + tone(x.avg) + '">' + signed(x.avg) + (x.money ? " · " + rupees(x.pl) : "") + '</b></button>' : ""; }).join("");
+    dates.map(d => { const x = tally([d]); return x.n ? '<button class="day" type="button" data-day="' + d + '"><span>' + dayLabel(d) + ' · ' + x.up + '/' + x.n + '</span><b class="' + tone(x.avg) + '">' + signed(x.avg) + '</b></button>' : ""; }).join("");
 }
 function dayTotal() {
   const t = T[state.lang], r = tally([trDate]);
-  return '<span>' + t.trDayPl + ' (' + r.n + '/' + HISTORY[trDate].length + ')</span><span class="' + tone(r.avg) + '">' + (r.n ? signed(r.avg) + (r.money ? " · " + rupees(r.pl) : "") : "—") + '</span>';
+  return '<span>' + t.trDayPl + ' (' + r.n + '/' + HISTORY[trDate].length + ')</span><span class="' + tone(r.avg) + '">' + (r.n ? signed(r.avg) : "—") + '</span>';
 }
 function trackView() {
   const t = T[state.lang];
   const chip = (attr, val, on, label) => '<button class="sel" type="button" ' + attr + '="' + val + '" aria-pressed="' + on + '">' + label + '</button>';
-  const fld = (id, label, value, data) => '<div class="field"><label for="' + id + '">' + label + '</label><div class="inp"><span>₹</span><input id="' + id + '" ' + data + ' type="text" inputmode="decimal" autocomplete="off" value="' + value + '"></div></div>';
+  const btn = (cls, sign, on, label) => '<button class="' + cls + '" type="button" data-sign="' + sign + '" aria-pressed="' + on + '">' + label + '</button>';
   const rows = HISTORY[trDate].map(row => {
-    const key = trDate + "|" + row[0], m = marks[key] || {};
-    return '<div class="card" data-key="' + key + '"><div class="th"><h3>' + row[state.lang === "hi" ? 2 : 1] + '</h3><div class="res">' + resultText(outcome(trDate, row)) + '</div></div>' +
-      '<div class="pair">' + fld("b-" + row[0], t.trBuy, m.buy ?? row[3], 'data-f="buy"') + fld("s-" + row[0], t.trSell, m.sell ?? "", 'data-f="sell"') + '</div>' +
-      '<div class="hit"><button class="g" type="button" data-hit="1.02">' + t.trTp + '</button><button class="r" type="button" data-hit="0.97">' + t.trSl + '</button><button class="x" type="button" data-hit="clear">' + t.trClear + '</button></div></div>';
+    const key = trDate + "|" + row[0], m = marks[key] || {}, name = row[state.lang === "hi" ? 2 : 1];
+    return '<div class="card" data-key="' + key + '"><div class="th"><h3>' + name + '</h3><div class="res">' + resultText(trDate, row) + '</div></div>' +
+      '<div class="entry"><div class="inp"><input type="text" inputmode="decimal" autocomplete="off" placeholder="0.0" aria-label="' + name + ' — ' + t.trPct + '" value="' + (m.v ?? "") + '"><span>%</span></div>' +
+      btn("g", 1, m.s === 1, t.trProfit) + btn("r", -1, m.s === -1, t.trLoss) + '</div></div>';
   }).join("");
   return '<div class="view"><div class="head" style="--i:0">' + t.trDays + '</div>' +
     '<div class="quick" style="--i:1">' + DATES.map(d => chip("data-day", d, d === trDate, dayLabel(d))).join("") + '</div>' +
-    '<div class="card" style="--i:2">' + fld("tr-amt", t.trAmt, amount, 'data-f="amt"') + '<div class="fact" id="tr-day">' + dayTotal() + '</div></div>' +
+    '<div class="card" style="--i:2"><div class="fact" id="tr-day">' + dayTotal() + '</div></div>' +
     rows +
     '<div class="head">' + t.trScore + '</div><div class="quick">' + chip("data-scope", "month", trScope === "month", t.trMonth) + chip("data-scope", "all", trScope === "all", t.trAll) + '</div>' +
     '<div class="card" id="tr-score">' + scoreHtml() + '</div>' +
@@ -504,41 +513,51 @@ function trackView() {
 }
 function refreshTrack() {
   HISTORY[trDate].forEach(row => {
-    const c = document.querySelector('[data-key="' + trDate + "|" + row[0] + '"] .res');
-    if (c) c.innerHTML = resultText(outcome(trDate, row));
+    const key = trDate + "|" + row[0], c = document.querySelector('[data-key="' + key + '"]');
+    if (!c) return;
+    c.querySelector(".res").innerHTML = resultText(trDate, row);
+    c.querySelectorAll("[data-sign]").forEach(b => b.setAttribute("aria-pressed", String((marks[key] || {}).s === Number(b.dataset.sign))));
   });
   document.getElementById("tr-day").innerHTML = dayTotal();
   document.getElementById("tr-score").innerHTML = scoreHtml();
 }
-function trackInput(el) {
-  const f = el.dataset.f, v = el.value.replace(/[^\d.,]/g, "");
-  if (f === "amt") amount = v;
-  else { const key = el.closest("[data-key]").dataset.key; (marks[key] = marks[key] || {})[f] = v; }
+function commit() {
   const ok = saveMarks();
   refreshTrack();
   if (!ok) document.getElementById("tr-msg").textContent = T[state.lang].trSaveFail;
 }
+function trackInput(el) {
+  const key = el.closest("[data-key]").dataset.key;
+  let v = el.value.replace(/,/g, ".").replace(/[^\d.\-−]/g, "");
+  const minus = /^[-−]/.test(v);
+  v = v.replace(/[-−]/g, "");
+  if (!PCT.test(v)) v = (marks[key] || {}).v || "";
+  if (el.value !== v) el.value = v;
+  if (v === "") delete marks[key];
+  else marks[key] = { v, s: minus ? -1 : (marks[key] || {}).s || 0 };
+  commit();
+}
 function trackClick(e) {
   const t = T[state.lang], main = document.getElementById("main");
-  const day = e.target.closest("[data-day]"), scope = e.target.closest("[data-scope]"), hit = e.target.closest("[data-hit]");
+  const day = e.target.closest("[data-day]"), scope = e.target.closest("[data-scope]"), sign = e.target.closest("[data-sign]");
   if (day || scope) {
     const top = main.scrollTop;
     if (day) trDate = day.dataset.day; else trScope = scope.dataset.scope;
     render(); main.scrollTop = day && day.classList.contains("day") ? 0 : top;
     return true;
   }
-  if (hit) {
-    const card = hit.closest("[data-key]"), key = card.dataset.key;
-    const buyEl = card.querySelector('[data-f="buy"]'), sellEl = card.querySelector('[data-f="sell"]');
-    const row = HISTORY[trDate].find(x => trDate + "|" + x[0] === key);
-    if (hit.dataset.hit === "clear") { delete marks[key]; buyEl.value = row[3]; sellEl.value = ""; }
-    else { const v = String(Math.round(row[3] * Number(hit.dataset.hit))); sellEl.value = v; marks[key] = { buy: buyEl.value, sell: v }; }
-    saveMarks(); refreshTrack();
+  if (sign) {
+    const card = sign.closest("[data-key]"), key = card.dataset.key, n = Number(sign.dataset.sign);
+    const m = marks[key] || { v: "", s: 0 };
+    m.s = m.s === n ? 0 : n;
+    if (m.v === "" && !m.s) delete marks[key]; else marks[key] = m;
+    commit();
+    if (m.s && m.v === "") card.querySelector("input").focus();
     return true;
   }
   const box = () => document.getElementById("tr-text"), msg = x => { document.getElementById("tr-msg").textContent = x; };
   if (e.target.closest("#tr-copy")) {
-    const data = JSON.stringify({ track: marks, amount });
+    const data = JSON.stringify({ track: marks });
     const manual = () => { box().value = data; box().select(); msg(t.trManual); };
     if (navigator.clipboard) navigator.clipboard.writeText(data).then(() => msg(t.trCopied), manual); else manual();
     return true;
@@ -548,7 +567,6 @@ function trackClick(e) {
     const got = j ? cleanMarks(j.track) : {};
     if (!Object.keys(got).length) { msg(t.trBad); return true; }
     Object.assign(marks, got);
-    if (typeof j.amount === "string") amount = j.amount.replace(/[^\d.,]/g, "");
     const ok = saveMarks(), top = main.scrollTop;
     render(); main.scrollTop = top; msg(ok ? t.trDone : t.trSaveFail);
     return true;
@@ -603,7 +621,7 @@ document.querySelector("nav").addEventListener("click", e => {
   state.tab = b.dataset.tab; render(); document.getElementById("main").scrollTop = 0;
 });
 const mainEl = document.getElementById("main");
-mainEl.addEventListener("input", e => { if (e.target.dataset && e.target.dataset.f) { trackInput(e.target); return; } const k = e.target.dataset && e.target.dataset.k; if (k) state.calc[k] = e.target.value; });
+mainEl.addEventListener("input", e => { if (state.tab === "track" && e.target.closest(".entry")) { trackInput(e.target); return; } const k = e.target.dataset && e.target.dataset.k; if (k) state.calc[k] = e.target.value; });
 mainEl.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset && e.target.dataset.k) runCalc(); });
 function runCalc() {
   state.calc.out = true;
