@@ -220,10 +220,10 @@ const T = {
     why: "Why it may go up", news: "Company news", results: "Latest results", risk: "What can go wrong", plan: "Price plan",
     tp: "Take profit", sl: "Stop loss", ref: "Friday close", avoid: "Avoid buying above",
     status: "Intraday: sell before the market closes the same day",
-    mkt1: "Market on Friday 18 Dec", nifty: "Nifty 50", sensex: "Sensex", week: "Nifty this week", brent: "Brent crude (approx.)", inr: "Dollar in rupees",
+    wall: "Wall Street (Wed)", mkt1: "Market on Wednesday 23 Dec", nifty: "Nifty 50", sensex: "Sensex", week: "Nifty this week", brent: "Brent crude (approx.)", inr: "Dollar in rupees",
     fii: "FIIs bought (Thu 17 Dec)", nasdaq: "Nasdaq (Thu 17 Dec)",
     mkt2: "What is moving the market",
-    langTitle: "Language", about: "About", appearance: "Appearance", themeSystem: "Use system theme", themeLight: "Light", themeDark: "Dark", updated: "Last updated", updatedVal: "22 Dec 2026", version: "Version", upd: "Check for updates", updBusy: "Checking…", updOk: "You have the latest version", updNew: "New version found. Updating…", updOff: "Could not check. Are you online?", updStuck: "A new version exists but your phone has not loaded it yet. Close the app fully and open it again."
+    langTitle: "Language", about: "About", appearance: "Appearance", themeSystem: "Use system theme", themeLight: "Light", themeDark: "Dark", updated: "Last updated", updatedVal: "24 Dec 2026", version: "Version", upd: "Check for updates", updBusy: "Checking…", updOk: "You have the latest version", updNew: "New version found. Updating…", updOff: "Could not check. Are you online?", updStuck: "A new version exists but your phone has not loaded it yet. Close the app fully and open it again."
       },
   hi: {
     title: "आज के पिक्स", sub: "सोमवार, 21 दिसंबर 2026",
@@ -233,10 +233,10 @@ const T = {
     why: "यह क्यों बढ़ सकता है", news: "कंपनी की ख़बर", results: "ताज़ा नतीजे", risk: "क्या गड़बड़ हो सकती है", plan: "भाव की योजना",
     tp: "मुनाफ़ा लक्ष्य", sl: "स्टॉप लॉस", ref: "शुक्रवार का भाव", avoid: "इससे ऊपर न ख़रीदें",
     status: "इंट्राडे: उसी दिन बाज़ार बंद होने से पहले बेचें",
-    mkt1: "शुक्रवार 18 दिसंबर का बाज़ार", nifty: "निफ्टी 50", sensex: "सेंसेक्स", week: "निफ्टी, इस हफ़्ते", brent: "ब्रेंट कच्चा तेल (लगभग)", inr: "एक डॉलर, रुपये में",
+    wall: "वॉल स्ट्रीट (बुध)", mkt1: "बुधवार 23 दिसंबर का बाज़ार", nifty: "निफ्टी 50", sensex: "सेंसेक्स", week: "निफ्टी, इस हफ़्ते", brent: "ब्रेंट कच्चा तेल (लगभग)", inr: "एक डॉलर, रुपये में",
     fii: "FII ने ख़रीदा (गुरु 17 दिसंबर)", nasdaq: "नैस्डैक (गुरु 17 दिसंबर)",
     mkt2: "बाज़ार को क्या चला रहा है",
-    langTitle: "भाषा", about: "जानकारी", appearance: "दिखावट", themeSystem: "सिस्टम थीम इस्तेमाल करें", themeLight: "लाइट", themeDark: "डार्क", updated: "आख़िरी अपडेट", updatedVal: "22 दिसंबर 2026", version: "वर्शन", upd: "अपडेट जाँचें", updBusy: "जाँच हो रही है…", updOk: "आपके पास नया वर्शन है", updNew: "नया वर्शन मिला। अपडेट हो रहा है…", updOff: "जाँच नहीं हो सकी। क्या इंटरनेट चालू है?", updStuck: "नया वर्शन है पर फ़ोन ने अभी लोड नहीं किया। ऐप पूरी तरह बंद करके फिर खोलें।"
+    langTitle: "भाषा", about: "जानकारी", appearance: "दिखावट", themeSystem: "सिस्टम थीम इस्तेमाल करें", themeLight: "लाइट", themeDark: "डार्क", updated: "आख़िरी अपडेट", updatedVal: "24 दिसंबर 2026", version: "वर्शन", upd: "अपडेट जाँचें", updBusy: "जाँच हो रही है…", updOk: "आपके पास नया वर्शन है", updNew: "नया वर्शन मिला। अपडेट हो रहा है…", updOff: "जाँच नहीं हो सकी। क्या इंटरनेट चालू है?", updStuck: "नया वर्शन है पर फ़ोन ने अभी लोड नहीं किया। ऐप पूरी तरह बंद करके फिर खोलें।"
       }
 };
 
@@ -301,22 +301,87 @@ const STOCKS = [
 // One entry per trading day. Add each new day; never edit or remove old ones, the Track tab scores them.
 // Each row: [id, English name, Hindi name, previous close]
 const HISTORY = {
-  "2026-12-21": [["HINDALCO","Hindalco","हिंडाल्को",926],["ONGC","ONGC","ओएनजीसी",217],["MANKIND","Mankind Pharma","मैनकाइंड फार्मा",2832],["GLENMARK","Glenmark","ग्लेनमार्क",3246],["INFY","Infosys","इन्फोसिस",1099]]
+  "2026-12-21": [["HINDALCO","Hindalco","हिंडाल्को",926],["ONGC","ONGC","ओएनजीसी",217],["MANKIND","Mankind Pharma","मैनकाइंड फार्मा",2832],["GLENMARK","Glenmark","ग्लेनमार्क",3246],["INFY","Infosys","इन्फोसिस",1099]],
+  "2026-12-24": [["ICICIBANK","ICICI Bank","आईसीआईसीआई बैंक",1632],["M&M","Mahindra & Mahindra","महिंद्रा एंड महिंद्रा",3505],["BEL","Bharat Electronics","भारत इलेक्ट्रॉनिक्स",424],["TITAN","Titan","टाइटन",4845],["TATACONSUM","Tata Consumer","टाटा कंज़्यूमर",1160]]
 };
+// Thursday 24 Dec: Nifty 50 only, prices are Wednesday 23 Dec closes.
+const STOCKS24 = [
+  { id:"ICICIBANK", ini:"IC", close:1632,
+    en:{ name:"ICICI Bank", sector:"Private bank",
+      why:["September-quarter profit rose 20% (₹14,843 crore).","Banks were strong on Wednesday: Bank Nifty rose 0.40%.","It rose 0.75% on Wednesday, a steady move and not an overheated one."],
+      news:["23 Dec: received a small GST order of ₹17.16 crore; the bank will appeal.","22 Dec: results for the December quarter are due on 16 Jan 2027."],
+      res:"Revenue ₹49,110 crore, up 18%. Profit ₹14,843 crore, up 20% (standalone).",
+      risk:["Foreign investors have been selling, and they own a lot of this stock.","If Nifty slips below 25,400, large banks usually fall with it."]},
+    hi:{ name:"आईसीआईसीआई बैंक", sector:"निजी बैंक",
+      why:["सितंबर तिमाही का मुनाफ़ा 20% बढ़ा (₹14,843 करोड़)।","बुधवार को बैंक मज़बूत रहे: बैंक निफ्टी 0.40% चढ़ा।","बुधवार को 0.75% चढ़ा, यानी स्थिर चाल, बहुत गर्म नहीं।"],
+      news:["23 दिसंबर: ₹17.16 करोड़ का छोटा GST आदेश मिला; बैंक अपील करेगा।","22 दिसंबर: दिसंबर तिमाही के नतीजे 16 जनवरी 2027 को।"],
+      res:"आय ₹49,110 करोड़, 18% ऊपर। मुनाफ़ा ₹14,843 करोड़, 20% ऊपर (स्टैंडअलोन)।",
+      risk:["विदेशी निवेशक बेच रहे हैं और इस शेयर में उनकी बड़ी हिस्सेदारी है।","निफ्टी 25,400 से नीचे गया तो बड़े बैंक आमतौर पर साथ गिरते हैं।"]}},
+  { id:"M&M", ini:"MM", close:3505,
+    en:{ name:"Mahindra & Mahindra", sector:"Auto",
+      why:["September-quarter profit rose 30% (₹5,167 crore) on 25% higher sales.","Auto was one of the best sectors on Wednesday (+0.97%).","It is raising SUV prices by up to 3.5% from 1 January."],
+      news:["18 Dec: its flagship electric SUV is named Beacon; unveiling on 11 Jan 2027.","22 Dec: set up a new real-estate subsidiary; results are due on 2 Feb."],
+      res:"Sales ₹57,553 crore, up 25%. Profit ₹5,167 crore, up 30%.",
+      risk:["Higher commodity and oil prices can squeeze margins.","Auto stocks can give back Wednesday's gain if the market opens weak."]},
+    hi:{ name:"महिंद्रा एंड महिंद्रा", sector:"ऑटो",
+      why:["सितंबर तिमाही का मुनाफ़ा 30% बढ़ा (₹5,167 करोड़), बिक्री 25% ऊपर।","ऑटो बुधवार के सबसे अच्छे सेक्टरों में था (+0.97%)।","1 जनवरी से SUV के दाम 3.5% तक बढ़ा रही है।"],
+      news:["18 दिसंबर: नई इलेक्ट्रिक SUV का नाम बीकन; 11 जनवरी 2027 को पेश होगी।","22 दिसंबर: रियल एस्टेट की नई सहायक कंपनी बनाई; नतीजे 2 फ़रवरी को।"],
+      res:"बिक्री ₹57,553 करोड़, 25% ऊपर। मुनाफ़ा ₹5,167 करोड़, 30% ऊपर।",
+      risk:["कच्चा माल और तेल महँगा होने से मार्जिन घट सकता है।","बाज़ार कमज़ोर खुला तो बुधवार की बढ़त जा सकती है।"]}},
+  { id:"BEL", ini:"BE", close:424,
+    en:{ name:"Bharat Electronics", sector:"Defence",
+      why:["23 Dec: announced new orders of about ₹1,035 crore since 10 December.","September-quarter profit rose 20% (₹1,540 crore) on 27% higher sales.","It slipped 0.48% on Wednesday, so the order news is not yet a big rally."],
+      news:["23 Dec: new orders of about ₹1,035 crore (electronic warfare, communication, tank systems).","Defence ministry contract of about ₹440 crore for two navy electronic-warfare systems."],
+      res:"Sales ₹7,328 crore, up 27%. Profit ₹1,540 crore, up 20%.",
+      risk:["Order news is often already in the price.","Defence stocks can swing sharply within the day."]},
+    hi:{ name:"भारत इलेक्ट्रॉनिक्स", sector:"रक्षा",
+      why:["23 दिसंबर: 10 दिसंबर के बाद लगभग ₹1,035 करोड़ के नए ऑर्डर बताए।","सितंबर तिमाही का मुनाफ़ा 20% बढ़ा (₹1,540 करोड़), बिक्री 27% ऊपर।","बुधवार को 0.48% फिसला, यानी ऑर्डर की ख़बर पर अभी बड़ी तेज़ी नहीं आई।"],
+      news:["23 दिसंबर: लगभग ₹1,035 करोड़ के नए ऑर्डर (इलेक्ट्रॉनिक वॉरफ़ेयर, संचार, टैंक सिस्टम)।","रक्षा मंत्रालय से नौसेना के दो इलेक्ट्रॉनिक वॉरफ़ेयर सिस्टम का लगभग ₹440 करोड़ का ठेका।"],
+      res:"बिक्री ₹7,328 करोड़, 27% ऊपर। मुनाफ़ा ₹1,540 करोड़, 20% ऊपर।",
+      risk:["ऑर्डर की ख़बर अक्सर पहले से भाव में होती है।","रक्षा शेयर दिन के अंदर तेज़ी से ऊपर-नीचे होते हैं।"]}},
+  { id:"TITAN", ini:"TI", close:4845,
+    en:{ name:"Titan", sector:"Consumer",
+      why:["September-quarter profit more than doubled (₹2,393 crore, up 114%).","It rose 0.94% on Wednesday and was also a gainer on Tuesday, when the market fell."],
+      news:["21 Dec: a ₹1.42 crore GST penalty from West Bengal; the company will appeal. Tiny for its size.","14 Dec: raised ₹2,275 crore through debentures."],
+      res:"Sales ₹20,614 crore, up 10%. Profit ₹2,393 crore, up 114%.",
+      risk:["The big profit jump is already known to the market.","Sales grew only 10%, much slower than profit."]},
+    hi:{ name:"टाइटन", sector:"उपभोक्ता",
+      why:["सितंबर तिमाही का मुनाफ़ा दोगुने से ज़्यादा हुआ (₹2,393 करोड़, 114% ऊपर)।","बुधवार को 0.94% चढ़ा, और मंगलवार को गिरते बाज़ार में भी चढ़ा था।"],
+      news:["21 दिसंबर: पश्चिम बंगाल से ₹1.42 करोड़ का GST जुर्माना; कंपनी अपील करेगी। इसके आकार के लिए बहुत छोटा।","14 दिसंबर: डिबेंचर से ₹2,275 करोड़ जुटाए।"],
+      res:"बिक्री ₹20,614 करोड़, 10% ऊपर। मुनाफ़ा ₹2,393 करोड़, 114% ऊपर।",
+      risk:["मुनाफ़े का बड़ा उछाल बाज़ार को पहले से पता है।","बिक्री सिर्फ़ 10% बढ़ी, मुनाफ़े से बहुत धीमी।"]}},
+  { id:"TATACONSUM", ini:"TC", close:1160,
+    en:{ name:"Tata Consumer", sector:"FMCG",
+      why:["It rose 2.26% on Wednesday, one of the top three Nifty gainers.","FMCG was strong on Wednesday (+0.62%).","September-quarter profit rose 16% (₹470 crore)."],
+      news:["1 Dec: won tax appeal relief of about ₹790 crore for 2022-23.","22 Dec: trading window closed ahead of quarterly results."],
+      res:"Sales ₹5,661 crore, up 14%. Profit ₹470 crore, up 16%.",
+      risk:["It already jumped on Wednesday, so some traders may book profit.","It is the weakest of the five."]},
+    hi:{ name:"टाटा कंज़्यूमर", sector:"एफएमसीजी",
+      why:["बुधवार को 2.26% चढ़ा, निफ्टी के तीन सबसे ज़्यादा चढ़ने वालों में।","एफएमसीजी बुधवार को मज़बूत रहा (+0.62%)।","सितंबर तिमाही का मुनाफ़ा 16% बढ़ा (₹470 करोड़)।"],
+      news:["1 दिसंबर: 2022-23 के टैक्स अपील में लगभग ₹790 करोड़ की राहत।","22 दिसंबर: तिमाही नतीजों से पहले ट्रेडिंग विंडो बंद।"],
+      res:"बिक्री ₹5,661 करोड़, 14% ऊपर। मुनाफ़ा ₹470 करोड़, 16% ऊपर।",
+      risk:["बुधवार को पहले ही उछल चुका है, इसलिए कुछ लोग मुनाफ़ा वसूल सकते हैं।","पाँचों में सबसे कमज़ोर।"]}}
+];
 // Full pick cards by trading day. A day with no entry here (and none in HISTORY) shows as empty.
-const PICKS = { "2026-12-21": STOCKS };
+const PICKS = { "2026-12-21": STOCKS, "2026-12-24": STOCKS24 };
+// Per-day levels and labels: target, stop and "do not chase" as multiples of the previous close
+const META = {
+  "2026-12-21": { tp:1.02, sl:0.97, av:1.01, en:{ ref:"Friday close", note:"Prices are Friday 18 Dec closing prices." }, hi:{ ref:"शुक्रवार का भाव", note:"भाव शुक्रवार 18 दिसंबर के बंद भाव हैं।" } },
+  "2026-12-24": { tp:1.012, sl:0.992, av:1.005, en:{ ref:"Wednesday close", note:"Prices are Wednesday 23 Dec closing prices." }, hi:{ ref:"बुधवार का भाव", note:"भाव बुधवार 23 दिसंबर के बंद भाव हैं।" } }
+};
+const LATEST = Object.keys(PICKS).sort().pop();
 function today() {
   const d = new Date(), two = n => String(n).padStart(2, "0");
   return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
 }
 const allDates = () => [...new Set([today(), ...Object.keys(HISTORY)])].sort().reverse();
 const MARKET = {
-  en: { facts:[["nifty","25,728.55  ▲ 0.27%","pos"],["sensex","83,654.40  ▲ 0.08%","pos"],["week","▼ 0.8%","neg"],["brent","$89 a barrel",""],["inr","₹92.26",""],["fii","₹1,473 crore","pos"],["nasdaq","▲ 4.14%","pos"]],
-    moves:["Oil: Brent rose about 5% last week after attacks on tankers. The US says Hormuz oil flows are back to about 80%.","Japan raised interest rates to 1.50% on 18 Dec. This is its third rise this year.","India-US trade deal: an interim agreement was announced as almost done on 14 Dec.","Nifty has been stuck between 25,500 and 26,000. Support is near 25,600, resistance near 25,950.","Parliament's winter session starts on 21 Dec. US inflation data (PCE) comes on 23 Dec. Markets close for Christmas later in the week.","FIIs bought on all five days last week."]},
-  hi: { facts:[["nifty","25,728.55  ▲ 0.27%","pos"],["sensex","83,654.40  ▲ 0.08%","pos"],["week","▼ 0.8%","neg"],["brent","$89 प्रति बैरल",""],["inr","₹92.26",""],["fii","₹1,473 करोड़","pos"],["nasdaq","▲ 4.14%","pos"]],
-    moves:["तेल: टैंकरों पर हमलों के बाद ब्रेंट पिछले हफ़्ते लगभग 5% चढ़ा। अमेरिका के मुताबिक होर्मुज़ से तेल की आवाजाही करीब 80% लौट आई है।","जापान ने 18 दिसंबर को ब्याज दर 1.50% कर दी। इस साल यह तीसरी बढ़ोतरी है।","भारत-अमेरिका व्यापार समझौता: 14 दिसंबर को अंतरिम समझौता लगभग पूरा बताया गया।","निफ्टी 25,500 से 26,000 के बीच अटका है। सपोर्ट 25,600 के पास, रुकावट 25,950 के पास।","संसद का शीतकालीन सत्र 21 दिसंबर से। अमेरिका का महँगाई आँकड़ा (PCE) 23 दिसंबर को। क्रिसमस की वजह से हफ़्ते में छुट्टी है।","पिछले हफ़्ते पाँचों दिन FII ने ख़रीदारी की।"]}
+  en: { facts:[["nifty","25,526.00  ▲ 0.24%","pos"],["sensex","82,965.33  ▲ 0.16%","pos"],["week","▼ 0.8%","neg"],["brent","about $91 a barrel",""],["wall","Closed higher","pos"]],
+    moves:["Oil: Brent fell over 3% on Wednesday to about $91 after the US said it has no immediate plans for more action against Iran. It is still high.","IT stocks fell 1.28% on Wednesday after new US limits on chip exports.","Strong on Wednesday: realty, auto, FMCG, pharma and banks. Small companies rose 1.22%.","Nifty: support 25,400 and then 25,200. It has to cross 25,700 to move up.","Markets are closed on Friday for Christmas, so volumes are likely to be thin today."]},
+  hi: { facts:[["nifty","25,526.00  ▲ 0.24%","pos"],["sensex","82,965.33  ▲ 0.16%","pos"],["week","▼ 0.8%","neg"],["brent","लगभग $91 प्रति बैरल",""],["wall","ऊपर बंद हुआ","pos"]],
+    moves:["तेल: अमेरिका के यह कहने के बाद कि ईरान पर और कार्रवाई की अभी योजना नहीं, ब्रेंट बुधवार को 3% से ज़्यादा गिरकर लगभग $91 पर। भाव अब भी ऊँचा है।","अमेरिका की चिप निर्यात पर नई रोक के बाद बुधवार को आईटी शेयर 1.28% गिरे।","बुधवार को मज़बूत: रियल्टी, ऑटो, एफएमसीजी, फार्मा और बैंक। छोटी कंपनियाँ 1.22% चढ़ीं।","निफ्टी: सपोर्ट 25,400 और फिर 25,200। ऊपर जाने के लिए 25,700 पार करना होगा।","शुक्रवार को क्रिसमस की छुट्टी है, इसलिए आज कारोबार कम रह सकता है।"]}
 };
-const MOVE_ICONS = [["oil","amber"],["rate","blue"],["trade","green"],["range","violet"],["cal","teal"],["flow","pink"]];
+const MOVE_ICONS = [["oil","amber"],["trade","blue"],["flow","green"],["range","violet"],["cal","teal"]];
 
 const P = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 const ICONS = {
@@ -341,7 +406,7 @@ Object.assign(ICONS,{
 });
 const CHEV='<svg class="chev" viewBox="0 0 24 24" '+P.replace('stroke-width="2"','stroke-width="2.5"')+'><path d="M6 9l6 6 6-6"/></svg>';
 
-const BUILD = "2026-12-22-d";
+const BUILD = "2026-12-24-a";
 async function checkUpdate(expected) {
   try {
     const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
@@ -355,7 +420,7 @@ async function checkUpdate(expected) {
     return "new";
   } catch (e) { return "offline"; }
 }
-const state = { lang:"en", date:"", tab:"picks", open:null, theme:"system", calc:{ price:"926", amt:"", tp:"945", sl:"898", out:false } };
+const state = { lang:"en", date:"", tab:"picks", open:null, theme:"system", calc:{ price:"1632", amt:"", tp:"1652", sl:"1619", out:false } };
 try { const s = localStorage.getItem("lang"); if (s === "hi" || s === "en") state.lang = s; } catch (e) {}
 try { const th = localStorage.getItem("theme"); if (th === "system" || th === "light" || th === "dark") state.theme = th; } catch (e) {}
 const snap = window.claude && window.claude.hot;
@@ -364,12 +429,14 @@ const li = a => "<ul>" + a.map(x => "<li>" + x + "</li>").join("") + "</ul>";
 const dcard = (i, ic, color, title, body) =>
   '<div class="dcard" style="--i:' + i + '"><div class="dh"><span class="ic ' + color + '">' + ICONS[ic] + '</span><h3>' + title + '</h3></div>' + body + '</div>';
 
-function levels(s) {
-  return { avoid: Math.round(s.close * 1.01), tp: Math.round(s.close * 1.02), sl: Math.round(s.close * 0.97) };
+function levels(s, date) {
+  const m = META[date];
+  return { avoid: Math.round(s.close * m.av), tp: Math.round(s.close * m.tp), sl: Math.round(s.close * m.sl) };
 }
 
 function stockHtml(s, n) {
-  const t = T[state.lang], d = s[state.lang], lv = levels(s), open = state.open === s.id;
+  const t = T[state.lang], d = s[state.lang], meta = META[state.date], lv = levels(s, state.date), open = state.open === s.id;
+  const pc = x => (x > 1 ? "+" : "−") + +Math.abs((x - 1) * 100).toFixed(1) + "%";
   return '<div class="item' + (open ? " open" : "") + '" data-id="' + s.id + '" style="--i:' + n + '">' +
     '<div class="rowcard"><button class="row" type="button" aria-expanded="' + open + '">' +
       '<div class="av">' + s.ini + '</div>' +
@@ -383,9 +450,9 @@ function stockHtml(s, n) {
       dcard(2, "res", "violet", t.results, "<p>" + d.res + "</p>") +
       dcard(3, "risk", "red", t.risk, li(d.risk)) +
       dcard(4, "plan", "green", t.plan,
-        '<div class="plan"><div class="box g"><b>' + t.tp + ' · +2%</b><span>₹' + fmt(lv.tp) + '</span></div>' +
-        '<div class="box r"><b>' + t.sl + ' · −3%</b><span>₹' + fmt(lv.sl) + '</span></div></div>' +
-        '<div class="ref"><span>' + t.ref + ' <b>₹' + fmt(s.close) + '</b></span><span>' + t.avoid + ' <b>₹' + fmt(lv.avoid) + '</b></span></div>' +
+        '<div class="plan"><div class="box g"><b>' + t.tp + ' · ' + pc(meta.tp) + '</b><span>₹' + fmt(lv.tp) + '</span></div>' +
+        '<div class="box r"><b>' + t.sl + ' · ' + pc(meta.sl) + '</b><span>₹' + fmt(lv.sl) + '</span></div></div>' +
+        '<div class="ref"><span>' + meta[state.lang].ref + ' <b>₹' + fmt(s.close) + '</b></span><span>' + t.avoid + ' <b>₹' + fmt(lv.avoid) + '</b></span></div>' +
         '<div class="ref"><span>' + t.status + '</span></div>') +
     '</div></div></div></div>';
 }
@@ -397,7 +464,7 @@ function picksView() {
   if (!list) return '<div class="view">' + chips + '<div class="card" style="--i:1"><p class="sec">' + t.noPicks + '</p></div></div>';
   return '<div class="view' + (state.open ? " has-open" : "") + '">' + chips + '<div class="head" style="--i:0">' + t.today + '</div>' +
     list.map((s, i) => stockHtml(s, i + 1)).join("") +
-    '<p class="small" style="--i:6">' + t.fridayNote + '</p></div>';
+    '<p class="small" style="--i:6">' + META[state.date][state.lang].note + '</p></div>';
 }
 const num = x => parseFloat(String(x).replace(/[,\s₹]/g, ""));
 function calcResult() {
@@ -422,7 +489,7 @@ function calcView() {
   const t = T[state.lang], c = state.calc;
   const fld = (k, label, cls) => '<div class="field"><label for="c-' + k + '">' + label + '</label><div class="inp ' + cls + '"><span>₹</span><input id="c-' + k + '" data-k="' + k + '" type="text" inputmode="decimal" autocomplete="off" value="' + c[k] + '"></div></div>';
   return '<div class="view"><div class="head" style="--i:0">' + t.quick + '</div>' +
-    '<div class="quick" style="--i:1">' + STOCKS.map(x => '<button class="sel" type="button" data-fill="' + x.id + '">' + x[state.lang].name + '</button>').join("") + '</div>' +
+    '<div class="quick" style="--i:1">' + PICKS[LATEST].map(x => '<button class="sel" type="button" data-fill="' + x.id + '">' + x[state.lang].name + '</button>').join("") + '</div>' +
     '<div class="card" style="--i:2"><div class="dh"><span class="ic green">' + ICONS.calc + '</span><h3>' + t.cTrade + '</h3></div>' +
     fld("price", t.cBuy, "") + fld("amt", t.cAmt, "") + fld("tp", t.cTp, "tp") + fld("sl", t.cSl, "sl") +
     '<button class="btn" id="calc-go" type="button">' + t.cGo + '</button></div>' +
@@ -696,7 +763,7 @@ mainEl.addEventListener("click", e => {
   const dt = e.target.closest("[data-date]");
   if (dt) { state.date = dt.dataset.date; state.open = null; render(); return; }
   const q = e.target.closest("[data-fill]");
-  if (q) { const s0 = STOCKS.find(x => x.id === q.dataset.fill), lv = levels(s0); Object.assign(state.calc, { price: String(s0.close), tp: String(lv.tp), sl: String(lv.sl), out: false }); render(); return; }
+  if (q) { const s0 = PICKS[LATEST].find(x => x.id === q.dataset.fill), lv = levels(s0, LATEST); Object.assign(state.calc, { price: String(s0.close), tp: String(lv.tp), sl: String(lv.sl), out: false }); render(); return; }
   const r = e.target.closest(".row");
   if (r) {
     const item = r.closest(".item"), id = item.dataset.id, wasOpen = item.classList.contains("open");
